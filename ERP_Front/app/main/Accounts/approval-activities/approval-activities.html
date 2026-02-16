@@ -1,0 +1,205 @@
+<div id="classesRoot" class="page-layout carded left-sidenav" layout="row">
+
+    <!-- TOP BACKGROUND -->
+    <div class="top-bg md-accent-bg"></div>
+    <!-- / TOP BACKGROUND -->
+
+    <!-- LEFT SIDENAV -->
+    <md-sidenav class="sidenav" md-is-locked-open="$mdMedia('gt-md')" md-component-id="main-sidenav"
+        ng-include="'app/main/Accounts/approval-activities/sidenavs/main/main-sidenav.html'" ms-scroll
+        ms-sidenav-helper>
+    </md-sidenav>
+
+
+    <style>
+        .ms-responsive-table-wrapper {
+            overflow-x: auto;
+            overflow-y: auto;
+        }
+    </style>
+
+    <div class="center" layout="column" flex>
+
+        <!-- CONTENT HEADER -->
+        <div class="header" layout="row" layout-align="start center">
+            <div class="header" style="width: 100%;" layout="row" layout-align="start center">
+                <div class="search-wrapper md-whiteframe-4dp" flex layout="row" layout-align="start center">
+                    <md-button class="md-icon-button sidenav-toggle" ng-click="vm.toggleSidenav('main-sidenav')"
+                        hide-gt-md aria-label="Toggle sidenav">
+                        <md-icon md-font-icon="icon-menu" class="icon"></md-icon>
+                    </md-button>
+
+                    <!-- <div class="search" flex layout="row" layout-align="start center">
+                        <form ng-submit="vm.GetApprovalHistoryByCampusIDAndApprovals( vm.ApprovalTypeID,true,vm.SelectedHistoryTypeId)">
+                            <md-icon ng-click="vm.GetApprovalHistoryByCampusIDAndApprovals( vm.ApprovalTypeID,true,vm.SelectedHistoryTypeId)"
+                                md-menu-align-target md-font-icon="icon-magnify" class="icon s24"></md-icon>
+                            <input flex type="text" ng-model="vm.SearchQuery" placeholder="Search">
+                            <input type="submit" style="display: none">
+                        </form>
+                    </div> -->
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- <b> Page Size:</b>
+        <md-select style="width: 5%;margin: 0px;    border: 1px solid black;
+        background-color: white;"
+            ng-change="vm.GetApprovalHistoryByCampusIDAndApprovals( vm.ApprovalTypeID,true,vm.SelectedHistoryTypeId)"
+            ng-model="vm.Pagesize">
+            <md-option value='20'>
+                20
+            </md-option>
+            <md-option value='50'>
+                50
+            </md-option>
+            <md-option value='100'>
+                100
+            </md-option>
+            <md-option value='150'>
+                150
+            </md-option>
+            <md-option value='200'>
+                200
+            </md-option>
+        </md-select> -->
+        <!-- / CONTENT HEADER -->
+
+        <!-- CONTENT CARD -->
+        <div class="content-card" layout="column" flex>
+
+            <!-- CONTENT -->
+
+
+            <!-- <div class="content" style="overflow:scroll" layout="row" flex> -->
+            <div style="text-align: center" ng-if="vm.ApprovalList.length > 0 && vm.loading == false">
+
+                <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('#PrintDiv')"
+                    class="md-accent md-icon-button" aria-label="More">
+                    <md-icon md-font-icon="icon-file-excel"></md-icon>
+                </md-button>
+                <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.Print('PrintDiv')"
+                    class="md-accent md-icon-button" aria-label="More">
+                    <md-icon md-font-icon="icon-printer"></md-icon>
+                </md-button>
+            </div>
+            <div style="text-align: center" ng-if="vm.ApprovalList.length > 0 && vm.loading == false">
+
+                <h1 class="yawar_heading">
+                    <span ng-if="vm.ApprovalTypeID == 3">
+                        Pending
+                    </span>
+                    <span ng-if="vm.ApprovalTypeID == 1">
+                        Approved
+                    </span>
+                    <span ng-if="vm.ApprovalTypeID == 2">
+                        Rejected
+                    </span>
+                    Requests
+                    <span ng-if="(vm.ApprovalTypeID == 3) && vm.UserInfoObj.UserTypeID != vm.UserTypes.PREPARER">
+                        <md-button ng-disabled="" style="background-color: rgb(3,155,229);" aria-label="Accept"
+                            class="md-icon-button" ng-click="vm.MarkTransactionApprovalByUserTypeID(1)">
+                            <!-- rgba(104, 187, 183, 0.52); -->
+                            <md-icon style="color:white" md-font-icon="icon-check s24"></md-icon>
+
+                        </md-button>
+                        <md-button aria-label="Reject" class="md-icon-button" style="background-color: red;"
+                            ng-click="vm.MarkTransactionApprovalByUserTypeID(2)">
+                            <md-icon style="color:white" md-font-icon="icon-close s24"></md-icon>
+                        </md-button>
+                    </span>
+
+                </h1>
+
+
+            </div>
+
+
+
+
+            <table id="PrintDiv" class="simple" ms-responsive-table>
+                <thead>
+
+                    <tr>
+                        <th ng-if="(vm.ApprovalTypeID == 3) "
+                            class="yawar_tdBorder">
+                            <md-checkbox ng-model="vm.SelectAll" ng-change="vm.toggleMultipleSelect(vm.SelectAll)">
+                            </md-checkbox>
+                        </th>
+                        <th class="name">Sr #</th>
+                        <th class="name">Transaction #</th>
+                        <th class="name">Voucher #</th>
+                        <th class="text-left">SegmentName</th>
+                        <th class="text-left">CompanyName</th>
+                        <th class="text-left">Voucher Type</th>
+                        <th class="text-left">Narration</th>
+                        <th class="text-left">Reviewer Status</th>
+                        <th class="text-left">Approver Status</th>
+                        <th class="text-left">Audit Status</th>
+                        <th class="text-left">Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr ng-repeat="ApprovalObj in vm.ApprovalList"
+                        ng-init="ApprovalObj.IsSelected = false">
+                        <td ng-if="(vm.ApprovalTypeID == 3) " class="yawar_tdBorder">
+                            <md-checkbox ng-model="ApprovalObj.IsSelected"></md-checkbox>
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{$index + 1}}
+                        </td>
+                        <td class="name">{{ApprovalObj.TransactionNumber}}</td>
+                        <td class="name">{{ApprovalObj.VoucherNumber}}</td>
+                        <td class=" text-left">{{ApprovalObj.SegmentName}}</td>
+                        <td class=" text-left">{{ApprovalObj.CompanyName}}</td>
+                        <td class=" text-left">{{ApprovalObj.VoucherTypeTitle}}</td>
+                        <td class=" text-left">{{ApprovalObj.TransactionNarration}}</td>
+                        <td class=" text-left">
+                            <span ng-if="ApprovalObj.ReviewerApprovalTypeID == 3" style="color: orange;"> Pending</span>
+                            <span ng-if="ApprovalObj.ReviewerApprovalTypeID == 1" style="color: green;"> Approved</span>
+                            <span ng-if="ApprovalObj.ReviewerApprovalTypeID == 2" style="color: red;"> Rejected</span>
+                        </td>
+                        <td class=" text-left">
+                            <span ng-if="ApprovalObj.ApproverApprovalTypeID == 3" style="color: orange;"> Pending</span>
+                            <span ng-if="ApprovalObj.ApproverApprovalTypeID == 1" style="color: green;"> Approved</span>
+                            <span ng-if="ApprovalObj.ApproverApprovalTypeID == 2" style="color: red;"> Rejected</span>
+                        </td>
+                        <td class=" text-left">
+                            <span ng-if="ApprovalObj.AuditApprovalTypeID == 3" style="color: orange;"> Pending</span>
+                            <span ng-if="ApprovalObj.AuditApprovalTypeID == 1" style="color: green;"> Approved</span>
+                            <span ng-if="ApprovalObj.AuditApprovalTypeID == 2" style="color: red;"> Rejected</span>
+                        </td>
+                        <td class=" text-left">{{ApprovalObj.TransactionAddedDateTime |date}}</td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <div style="text-align: center">
+                <p ng-if="vm.ApprovalList.length < 1 && vm.loading == false">
+                    No Data Found
+                </p>
+            </div>
+            <!-- {{vm.Pagesize %  vm.ApprovalList.length}} -->
+            <md-progress-linear ng-if=vm.loading class="md-accent" md-diameter="15"></md-progress-linear>
+            <div style="text-align: center">
+                <md-button ng-if="vm.Pagesize %  vm.ApprovalList.length == 0 && vm.IslLoadMore == true"
+                    ng-click="vm.GetTransactionsForApprovals( vm.ApprovalTypeID ,false)">
+                    load more
+                </md-button>
+            </div>
+
+
+
+            <!-- </div> -->
+            <!-- / CONTENT -->
+
+        </div>
+        <!-- / CONTENT CARDb-->
+
+    </div>
+    <!-- / CENTER -->
+
+</div>

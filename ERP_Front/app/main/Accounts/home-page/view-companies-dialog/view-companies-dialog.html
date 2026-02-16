@@ -1,0 +1,100 @@
+<style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+</style>
+<md-dialog style="width: 40%;" class="contact-dialog" aria-label="Add New Faculty Member">
+    <div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+        <md-toolbar class="md-accent md-hue-2">
+            <div class="md-toolbar-tools" layout="row" layout-align="space-between center">
+                <span class="title" ng-if="!vm.IsEdit">{{vm.Business.BusinessName}}</span>
+                <span class="title" ng-if="vm.IsEdit">Edit Company</span>
+                <md-button layout-align="end center" class="md-icon-button" ng-click="vm.closeDialog()">
+                    <md-icon md-font-icon="icon-close" aria-label="Close dialog"></md-icon>
+                </md-button>
+            </div>
+
+        </md-toolbar>
+
+        <md-content scrollable>
+            <div class="main scrollable" ms-scroll>
+                <md-list id="tableDivId" class="contacts-list">
+                    <table ng-if="vm.Companies.length > 0" id="PrintDiv" style="width: 100%;">
+                        <style>
+                            th,
+                            td {
+                                border: 1px solid #e7ecf1;
+                                color: black;
+                                text-align: center !important;
+                            }
+                        </style>
+                        <thead>
+
+                            <tr id="tableHeader">
+                                <th> <b>#</b> </th>
+                                <th> <b>Name</b> </th>
+                                <th> <b>Companuy Type</b> </th>
+                                <th> <b>Currency</b> </th>
+                                <th> <b>Financial year Start</b> </th>
+                                <th> <b>Financial year End</b> </th>
+                                <th> </th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in vm.Companies" ng-init="item.IsEditable = false"> 
+
+                                <td>
+                                    {{$index + 1}}
+                                </td>
+                                <td>
+                                    {{item.CompanyName}}
+                                    
+                                </td>
+
+                                <td>
+                                    {{item.CompanyTypeTitle}}
+                                </td>
+
+                                <td>
+                                    {{item.CompanyHomeCurrencyTitle}}
+                                </td>
+
+                                
+
+                                <td>
+                                    {{item.FinancialYearStartDate | date:'MMMM, dd'}}
+                                </td>
+
+                                <td>
+                                    {{item.FinancialYearEndDate |  date:'MMMM, dd'}}
+                                </td>
+
+
+                                <!-- <td>
+                                    <input type="number" ng-model="item.quantity" required>
+                                </td> -->
+                                <td>
+                                    <!-- <a ng-click="vm.removeItem($index)" style="color: red;cursor: pointer;">edit</a> -->
+                                    <a ng-click="vm.AddEditCompaniesDialog($index,true,item)" style="color: red;cursor: pointer;">edit</a>
+                                </td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                </md-list>
+
+
+
+            </div>
+
+        </md-content>
+
+    </div>
+    </div>
+</md-dialog>

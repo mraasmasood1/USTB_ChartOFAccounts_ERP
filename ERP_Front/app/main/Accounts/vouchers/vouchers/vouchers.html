@@ -1,0 +1,217 @@
+<div id="home-page" class="page-layout simple tabbed">
+
+    <div class="header md-accent-bg" layout="row"
+        style="height: 85px !important;min-height: 85px !important;max-height: 85px !important;">
+
+        <div flex="100">
+
+            <!-- <form ng-submit="vm.GetTrialBalanceReport(true,null,null)"> -->
+            Search
+            <md-icon md-menu-align-target md-font-icon="icon-magnify" class="icon s24"></md-icon>
+            <input type="text" class="yawar_input" ng-model="vm.searchquery">
+            <!-- <input type="submit" style="display: none"> -->
+
+            <!-- </form> -->
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+        <!-- <div layout="row" layout-wrap>
+
+            </div> -->
+
+
+        <!-- <md-button ng-if="vm.UserInfoObj.UserTypeID == vm.UserTypes.MASTER 
+        || vm.UserInfoObj.UserTypeID == vm.UserTypes.PREPARER
+        || vm.UserInfoObj.UserTypeID == vm.UserTypes.REVIEWER
+        || vm.UserInfoObj.UserTypeID == vm.UserTypes.APPROVER" type="submit" ng-click="vm.AddEditVouchers($event,false,null)" class="md-raised md-accent p-5"
+            aria-label="Submit" ng-disabled="basicForm.$invalid || basicForm.$pristine || submitBtnActive == true">
+            <center>
+                <span ng-if="!submitBtnActive">Create Vouchers</span>
+                <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                </md-progress-circular>
+            </center>
+        </md-button> -->
+
+
+    </div>
+    <!-- ng-change="vm.GetTransactions(true, null, vm.VoucherTypeID, vm.CompanyID, vm.SegmentID, null, null,vm.FinancialYearID)" -->
+    <md-input-container class="zero-height" style="width:18%">
+        <label>Voucher Type</label>
+        <md-select ng-model="vm.VoucherTypeID" required>
+            <md-option ng-value="null">
+                ALL
+            </md-option>
+            <md-option ng-repeat="voucher in vm.VoucherTypes" ng-value="voucher.VoucherTypeID">
+                {{voucher.VoucherTypeTitle}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+
+    <md-input-container class="zero-height" style="width:18%">
+        <label>Business</label>
+        <md-select ng-change="vm.GetCompaniesBySearchQueryAndCode(vm.BusinessID,true)" ng-model="vm.BusinessID">
+            <md-option ng-value="null">
+                ALL
+            </md-option>
+            <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                {{business.BusinessName}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+
+    <md-input-container class="zero-height" style="width:18%">
+        <label>Companies</label>
+        <md-select ng-model="vm.CompanyID" ng-change="vm.GetSegmentsBySearchQueryAndCompanyID(vm.CompanyID,true)"
+            required>
+            <md-option ng-value="null">
+                ALL
+            </md-option>
+            <md-option ng-value="company.CompanyID" ng-repeat="company in vm.Companies">
+                {{company.CompanyName}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+    <md-input-container class="zero-height" style="width:18%">
+        <label>Segment</label>
+        <md-select required name="Segment" ng-model="vm.SegmentID">
+            <md-option ng-value="null">
+                ALL
+            </md-option>
+            <md-option ng-value="segment.SegmentID" ng-repeat="segment in vm.Segments">
+                {{segment.SegmentName}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+    <md-input-container class="zero-height" style="width:18%">
+        <label>Financial Year</label>
+        <md-select ng-disabled="vm.IsEdit == true" required name="financialYear" ng-model="vm.FinancialYearID">
+            <md-option ng-value="finance.FinancialYearID" ng-repeat="finance in vm.FinanCialYear">
+                {{finance.FinancialYearStartDate |date}} - {{finance.FinancialYearEndDate |date}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+
+    <md-input-container class="zero-height" style="width:18%">
+        <label>Status</label>
+        <md-select  required name="financialYear" ng-model="vm.TransactionApprovalTypeID">
+            <md-option ng-value="1">
+                Approved
+            </md-option>
+
+            <md-option ng-value="3">
+                Pending
+            </md-option>
+
+            <md-option ng-value="2">
+                Rejected
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+    <md-button class="md-raised md-accent" ng-disabled="vm.FinancialYearID == null"
+        ng-click="vm.GetTransactions(true, null, vm.VoucherTypeID, vm.CompanyID, vm.SegmentID, null, null,vm.FinancialYearID)">
+        Submit
+    </md-button>
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <div class="table-title">
+            Vouchers
+        </div>
+
+        <table class="simple" ms-responsive-table>
+            <thead>
+                <center>
+                    <tr>
+
+                        <th class="name">Transaction #</th>
+                        <th class="name">Voucher #</th>
+                        <th class="text-left">SegmentName</th>
+                        <th class="text-left">CompanyName</th>
+                        <th class="text-left">Voucher Type</th>
+                        <th class="text-left">Narration</th>
+                        <th class="text-left">Date</th>
+                        <th class="text-left"></th>
+
+                    </tr>
+                </center>
+            </thead>
+
+
+            <tbody>
+                <center>
+                    <tr ng-repeat="trans in vm.TransactionList | filter:vm.searchquery">
+                        <td class="name">{{trans.TransactionNumber}}</td>
+                        <td class="name">{{trans.VoucherNumber}}</td>
+                        <td class=" text-left">{{trans.SegmentName}}</td>
+                        <td class=" text-left">{{trans.CompanyName}}</td>
+                        <td class=" text-left">{{trans.VoucherTypeTitle}}</td>
+
+                        <td class=" text-left">{{trans.TransactionNarration}}</td>
+                        <td class=" text-left">{{trans.TransactionAddedDateTime |date}}</td>
+
+
+                        <td class=" text-left">
+                            <div layout-algin="end center">
+                                <md-menu>
+                                    <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                        <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                    </md-button>
+                                    <md-menu-content width="2">
+
+
+
+
+                                        <md-menu-item>
+                                            <md-button ng-click="vm.ViewAttachments($event,trans)">
+                                                View Attachments
+                                            </md-button>
+                                        </md-menu-item>
+
+
+                                        <md-menu-item>
+                                            <md-button ng-click="vm.VoucherDetails($event,trans)">
+                                                Details
+                                            </md-button>
+                                        </md-menu-item>
+                                        <md-menu-item ng-if="trans.IsEditAble == true">
+                                            <md-button ng-click="vm.AddEditVouchers($event,true,trans)">
+                                                Edit
+                                            </md-button>
+                                        </md-menu-item>
+
+                                        <md-menu-item ng-if="trans.IsEditAble == true">
+                                            <md-button ng-click="vm.deleteTransaction(trans,$index)">
+                                                delete
+                                            </md-button>
+                                        </md-menu-item>
+
+                                    </md-menu-content>
+                                </md-menu>
+                            </div>
+                        </td>
+                    </tr>
+                </center>
+            </tbody>
+        </table>
+        <center>
+            <md-progress-linear ng-if="vm.IsLoading" diameter="20" class="accent"></md-progress-linear>
+            <md-button class="accent primary raised" ng-if="vm.TransactionList.length != 0"
+                ng-click="vm.GetTransactions(false, null, vm.VoucherTypeID, vm.CompanyID, vm.SegmentID, null, null,vm.FinancialYearID)">
+                Load more
+            </md-button>
+
+            <p style="text-align: center;" ng-if="vm.TransactionList.length == 0">
+                data not found
+            </p>
+
+        </center>
+    </div>
+</div>

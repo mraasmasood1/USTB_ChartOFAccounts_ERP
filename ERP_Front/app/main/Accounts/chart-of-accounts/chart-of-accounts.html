@@ -1,0 +1,361 @@
+<div id="home-page" style="height: 90vh;" class="page-layout simple tabbed">
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+        <div ng-if="vm.BatchList.length == 0" layout-align="center center" layout="row">
+            <label style="color:#969696;font-size:20px">no Session added</label>
+        </div>
+        <div class="simple-table-container md-whiteframe-4dp">
+            <div class="table-title">
+                <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('table_id')"
+                    class="md-accent md-icon-button" aria-label="More">
+                    <md-icon md-font-icon="icon-file-excel"></md-icon>
+                </md-button> Chart Of Accounts <md-button type="submit"
+                    ng-click="vm.AddEditChartOfAccount($event,false,null)" class="md-raised md-accent p-5"
+                    aria-label="Submit"
+                    ng-disabled="basicForm.$invalid || basicForm.$pristine || submitBtnActive == true">
+
+                    <span ng-if="!submitBtnActive">Add New Account</span>
+                    <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                    </md-progress-circular>
+                </md-button>
+            </div>
+            <div class="table-wrapper">
+                <div class="table-scroll-header-fix">
+                    <table id="table_id" class="display table  table-responsive tablex" style="width: 100%">
+                        <style>
+                            .table-wrapper {
+                                position: relative;
+                            }
+
+                            .table-scroll-header-fix {
+                                overflow-y: auto;
+                                height: 70vh;
+                            }
+
+                            @media only screen and (min-width: 768px) {
+                                .table-scroll-header-fix {
+                                    overflow-y: auto;
+                                    height: 65vh;
+                                }
+
+                            }
+
+                            .table-responsive th {
+                                text-align: left;
+                            }
+
+                            tr {
+                                font-size: 12px !important;
+                            }
+
+                            th,
+                            td {
+                                border: 1px solid #e7ecf1;
+                                color: black;
+                                text-align: left !important;
+                                padding: 0px !important;
+                            }
+
+                            #table_id_filter {
+                                position: fixed;
+                                left: 100%;
+                                top: 5%;
+                                margin-left: -300px;
+                            }
+
+                            .table-responsive {
+                                width: 100%;
+                            }
+                        </style>
+                        <thead>
+                            <tr id="tableHeader" class="summary-table-header">
+                                <th> <b>Grouping</b> </th>
+                                <th> <b>Level 1</b> </th>
+                                <th> <b>Level 2</b> </th>
+                                <th> <b>Level 3</b> </th>
+                                <th> <b>Level 4</b> </th>
+                                <th> <b>Level 5</b> </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr onMouseOver="this.style.backgroundColor='#F8F8F8'"
+                                onMouseOut="this.style.backgroundColor='#FFFFFF'"
+                                ng-repeat="item in vm.OutPutList | filter :  vm.SearchQuery  "
+                                ng-init="item.IsEditable = false">
+                                <td style="color:green;cursor: pointer;"
+                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl1)">
+
+
+
+                                    <md-menu ng-if="item.lvl1.ChartOfAccountsTitle != null">
+
+                                        <span ng-click="$mdMenu.open($event)">
+                                            <span ng-if="item.lvl1.UtilizationCode != null">
+                                                {{item.lvl1.UtilizationCode}} -
+                                            </span> {{item.lvl1.ChartOfAccountsTitle}}
+                                            <!-- <span ng-if="item.lvl1.UtilizationCode != null"> (UC :
+                                                {{item.lvl1.UtilizationCode}}) </span> -->
+                                        </span>
+
+                                        <md-menu-content width="2">
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl1.ChartOfAccountsTitle != '' && item.lvl1.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl1)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+
+                                            <md-menu-item
+                                                ng-if="vm.UserTypes.SUPER_MASTER == vm.UserInfoObj.UserTypeID ">
+                                                <md-button ng-disabled="vm.IsDeleteing == true"
+                                                    ng-if="item.lvl1.ChartOfAccountsTitle != '' && item.lvl1.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.DeleteChartOfAccount(item.lvl1)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+
+                                        </md-menu-content>
+                                    </md-menu>
+
+
+                                </td>
+
+                                <td style="color:blue;cursor: pointer;"
+                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl2)">
+
+
+
+
+
+                                    <md-menu ng-if="item.lvl2.ChartOfAccountsTitle != null">
+
+                                        <span ng-click="$mdMenu.open($event)">
+                                            <span ng-if="item.lvl2.UtilizationCode != null">
+                                                {{item.lvl2.UtilizationCode}} -
+                                            </span> {{item.lvl2.ChartOfAccountsTitle}}
+                                            <!-- {{item.lvl2.ChartOfAccountsTitle}}
+                                            <span ng-if="item.lvl2.UtilizationCode != null"> (UC :
+                                                {{item.lvl2.UtilizationCode}}) </span> -->
+                                        </span>
+
+                                        <md-menu-content width="2">
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl2.ChartOfAccountsTitle != '' && item.lvl2.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl2)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item
+                                                ng-if="vm.UserTypes.SUPER_MASTER == vm.UserInfoObj.UserTypeID ">
+                                                <md-button ng-disabled="vm.IsDeleteing == true"
+                                                    ng-if="item.lvl2.ChartOfAccountsTitle != '' && item.lvl2.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.DeleteChartOfAccount(item.lvl2)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+
+                                        </md-menu-content>
+                                    </md-menu>
+
+
+
+                                </td>
+
+                                <td style="color:#07075c;cursor: pointer; "
+                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl3)">
+
+
+
+                                    <md-menu ng-if="item.lvl3.ChartOfAccountsTitle != null">
+
+                                        <span ng-click="$mdMenu.open($event)">
+                                            <span ng-if="item.lvl3.UtilizationCode != null">
+                                                {{item.lvl3.UtilizationCode}} -
+                                            </span> {{item.lvl3.ChartOfAccountsTitle}}
+                                            <!-- {{item.lvl3.ChartOfAccountsTitle}}
+                                            <span ng-if="item.lvl3.UtilizationCode != null"> (UC :
+                                                {{item.lvl3.UtilizationCode}}) </span> -->
+                                        </span>
+
+                                        <md-menu-content width="2">
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl3.ChartOfAccountsTitle != '' && item.lvl3.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl3)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item
+                                                ng-if="vm.UserTypes.SUPER_MASTER == vm.UserInfoObj.UserTypeID ">
+                                                <md-button ng-disabled="vm.IsDeleteing == true"
+                                                    ng-if="item.lvl3.ChartOfAccountsTitle != '' && item.lvl3.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.DeleteChartOfAccount(item.lvl3)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+
+                                        </md-menu-content>
+                                    </md-menu>
+
+
+
+                                </td>
+
+                                <td style="color:#ff05e2;cursor: pointer; "
+                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl4)">
+
+
+
+
+
+
+
+                                    <md-menu ng-if="item.lvl4.ChartOfAccountsTitle != null">
+                                        <span ng-click="$mdMenu.open($event)">
+                                            <span ng-if="item.lvl4.UtilizationCode != null">
+                                                {{item.lvl4.UtilizationCode}} -
+                                            </span> {{item.lvl4.ChartOfAccountsTitle}}
+                                            <!-- {{item.lvl4.ChartOfAccountsTitle}}
+                                            <span ng-if="item.lvl4.UtilizationCode != null"> (UC :
+                                                {{item.lvl4.UtilizationCode}}) </span> -->
+                                        </span>
+                                        <md-menu-content width="2">
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl4.ChartOfAccountsTitle != '' && item.lvl4.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl4)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item
+                                                ng-if="vm.UserTypes.SUPER_MASTER == vm.UserInfoObj.UserTypeID ">
+                                                <md-button ng-disabled="vm.IsDeleteing == true"
+                                                    ng-if="item.lvl4.ChartOfAccountsTitle != '' && item.lvl4.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.DeleteChartOfAccount(item.lvl4)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+
+                                        </md-menu-content>
+                                    </md-menu>
+
+
+
+                                </td>
+
+                                <td style="color:#ff9900;cursor: pointer;"
+                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl5)">
+
+
+
+
+                                    <md-menu ng-if="item.lvl5.ChartOfAccountsTitle != null">
+
+                                        <span ng-click="$mdMenu.open($event)">
+                                            <span ng-if="item.lvl5.UtilizationCode != null">
+                                                {{item.lvl5.UtilizationCode}} -
+                                            </span> {{item.lvl5.ChartOfAccountsTitle}}
+                                            <!-- {{item.lvl5.ChartOfAccountsTitle}}
+                                            <span ng-if="item.lvl5.UtilizationCode != null"> (UC :
+                                                {{item.lvl5.UtilizationCode}}) </span> -->
+                                        </span>
+                                        <md-menu-content width="2">
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl5.ChartOfAccountsTitle != '' && item.lvl5.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl5)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl5.ChartOfAccountsTitle != '' && item.lvl5.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.CreateChartOfAccount(item.lvl5)">
+                                                    Create Voucher
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item
+                                                ng-if="vm.UserTypes.SUPER_MASTER == vm.UserInfoObj.UserTypeID ">
+                                                <md-button ng-disabled="vm.IsDeleteing == true"
+                                                    ng-if="item.lvl5.ChartOfAccountsTitle != '' && item.lvl5.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.DeleteChartOfAccount(item.lvl5)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+
+                                        </md-menu-content>
+                                    </md-menu>
+                                </td>
+
+                                <td style="color:black;cursor: pointer; ">
+
+                                    <form ng-if="item.lvl6.ChartOfAccountsTitle != null" style="display: inline;"
+                                        ng-submit="vm.AddEditUOC(item.lvl6.ChartOfAccountsID,item.lvl6.UtilizationCodeTitle,$index)">
+
+                                        <input required ng-model="item.lvl6.UtilizationCodeTitle"
+                                            style="width: 70px;border: solid 1px black;" placeholder="add UC "
+                                            type="text" />
+                                        <input style="display: none;" type="submit" />
+                                    </form>
+
+                                    <md-menu ng-if="item.lvl6.ChartOfAccountsTitle != null">
+                                        <span ng-click="$mdMenu.open($event)">
+                                            <span ng-if="item.lvl6.UtilizationCode != null">
+                                                {{item.lvl6.UtilizationCode}} -
+                                            </span> {{item.lvl6.ChartOfAccountsTitle}}
+                                            <!-- {{item.lvl6.ChartOfAccountsTitle}}
+                                            <span ng-if="item.lvl6.UtilizationCode != null"> (UC :
+                                                {{item.lvl6.UtilizationCode}})
+                                            </span> -->
+                                        </span>
+                                        <md-menu-content width="2">
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.AddEditBalances($event,item.lvl6,$index)">
+                                                    Opening Balance
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.AccountDetail(item.lvl6.ChartOfAccountsID)">
+                                                    Detail
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-if="item.lvl6.ChartOfAccountsTitle != '' && item.lvl6.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.AddEditChartOfAccount($event,true,item.lvl6)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+
+                                            <md-menu-item
+                                                ng-if="vm.UserTypes.SUPER_MASTER == vm.UserInfoObj.UserTypeID ">
+                                                <md-button ng-disabled="vm.IsDeleteing == true"
+                                                    ng-if="item.lvl6.ChartOfAccountsTitle != '' && item.lvl6.ChartOfAccountsTitle != null"
+                                                    ng-click="vm.DeleteChartOfAccount(item.lvl6)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+
+                                        </md-menu-content>
+                                    </md-menu>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<title>HTML Tutorial</title>
+<style>
+    body {
+        margin: 0px;
+        padding: 0px;
+        margin-top: 50px;
+        margin-left: 33px;
+        font-size: 13px;
+    }
+</style>
+
+<body>
+    <div style="padding-left: 443px;word-spacing: 10px;font-size: 15px;padding-top: 7px;"><b>2 2 3 3 2 0 2 1</b></div>
+    <div style="margin-left: 20px;margin-top: 33px;"><b>Ali Aqdas (Aspire Group of colleges )</b></div>
+    <div style="margin-top: 7px;margin-left: 39px;">
+
+        <div style="float: left;">
+            <b id="InWords"></b>
+        </div>
+
+        <div style="padding-left: 439px;">
+            <b >156779/-</b>
+            
+            <!-- ok  style="border: solid 1px;"-->
+        </div>
+    </div>
+</body>
+
+<script>
+
+    String.prototype.splice = function (idx, rem, str) {
+        return this.slice(0, idx) + str + this.slice(idx + Math.abs(rem));
+    };
+
+    function ngram_insert(n, ins, input) {
+        var output = "";
+        var i = 0;
+        var lastSpace = "";
+        while (i < input.length) {
+            if (i > 0 && i % n == 0) {
+
+                if (input[i + 1] == " ") {
+                    output += ins;
+                } else {
+                    var LoopStart = true;
+                    var currentIndex = i;
+                    while (LoopStart) {
+                        currentIndex = currentIndex - 1;
+                        if (input[currentIndex] == " ") {
+                            // output += ins;
+                            output = output.splice(currentIndex, 0, "\n");
+                            LoopStart = false;
+                        }
+                    }
+                }
+            }
+            output += input[i];
+            i++;
+        }
+
+        return output;
+    }
+
+    var output = ngram_insert(60, "\n", "Forty Five Billion Seven Hundred Eighty Three Million Six Hundred Eighty Four Thousand Five Hundred Fifty Three ");
+    document.getElementById("InWords").innerText = output;
+    console.log(output)
+
+</script>
+
+</html>

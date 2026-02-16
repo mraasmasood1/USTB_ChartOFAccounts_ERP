@@ -1,0 +1,223 @@
+<div id="home-page" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Segment</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+        <!-- <div layout="row" layout-wrap>
+
+            </div> -->
+
+
+        <md-button type="submit" ng-click="vm.AddEditSegmentDialog($index,false,null)" class="md-raised md-accent p-5"
+            aria-label="Submit" ng-disabled="basicForm.$invalid || basicForm.$pristine || submitBtnActive == true">
+            <center>
+                <span ng-if="!submitBtnActive">Add Segment</span>
+                <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                </md-progress-circular>
+            </center>
+        </md-button>
+        <md-input-container class="zero-height" style="width:40%">
+            <label>Business</label>
+            <md-select ng-change="vm.GetCompaniesBySearchQueryAndCode(vm.BusinessID,true)" ng-model="vm.BusinessID">
+                <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                    {{business.BusinessName}}
+                </md-option>
+            </md-select>
+        </md-input-container>
+
+
+        <md-input-container class="zero-height" style="width:40%">
+            <label>Companies</label>
+            <md-select ng-model="vm.CompanyID" ng-change="vm.GetSegmentsBySearchQueryAndCompanyID(vm.CompanyID,true)"
+                required>
+                <md-option ng-value="null">
+                    All
+                </md-option>
+                <md-option ng-value="company.CompanyID" ng-repeat="company in vm.Companies">
+                    {{company.CompanyName}}
+                </md-option>
+            </md-select>
+        </md-input-container>
+
+
+        <md-button type="submit"
+            ng-click="vm.BusinessID = null;vm.CompanyID = null ;vm.GetSegmentsBySearchQueryAndCompanyID(null, true);"
+            class="md-raised md-accent p-5" aria-label="Submit"
+            ng-disabled="basicForm.$invalid || basicForm.$pristine || submitBtnActive == true">
+            <center>
+                Reset
+                </md-progress-circular>
+            </center>
+        </md-button>
+
+        <!-- <div ng-if="vm.BatchList.length == 0" layout-align="center center" layout="row">
+            <label style="color:#969696;font-size:20px">no Session added</label>
+        </div> -->
+
+        <div class="simple-table-container md-whiteframe-4dp">
+            <div class="table-title">
+                Segment
+            </div>
+
+            <table class="simple" ms-responsive-table>
+                <thead>
+                    <center>
+                        <tr>
+                            <th> <b>#</b> </th>
+                            <th> <b>Name</b> </th>
+                            <th> <b>Email</b> </th>
+                            <th> <b>SegmentContactPerson</b> </th>
+                            <th> <b>SegmentContactPhone </b> </th>
+                            <th> <b>SegmentFax </b> </th>
+                            <th> <b>SegmentNTN </b> </th>
+                            <th> <b>SegmentCNIC </b> </th>
+                            <th> </th>
+                            <!-- <th> </th>
+                            <th> </th>
+                            <th> </th>
+                            <th> </th> -->
+
+                        </tr>
+                    </center>
+                </thead>
+                <!--
+                        <tfoot>
+                            <tr>
+                                <td></td>
+                            </tr>
+                        </tfoot>-->
+
+                <tbody>
+                    <center>
+
+                        <tr ng-repeat="item in vm.Segments" ng-init="item.IsEditable = false">
+
+                            <td>
+                                {{$index + 1}}
+                            </td>
+
+                            <td>
+                                {{item.SegmentName}}
+
+                            </td>
+
+                            <td>
+                                {{item.SegmentEmail}}
+                            </td>
+
+                            <td>
+                                {{item.SegmentContactPerson}}
+                            </td>
+
+
+
+                            <td>
+                                {{item.SegmentContactPhone}}
+                            </td>
+
+
+
+
+                            <td>
+                                {{item.SegmentFax}}
+                            </td>
+
+                            <td>
+                                {{item.SegmentNTN}}
+                            </td>
+
+                            <td>
+                                {{item.SegmentCNIC}}
+                            </td>
+
+
+
+
+                            <td>
+                                <a ng-click="vm.AddEditSegmentDialog($index,true,item)"
+                                    style="color: green;cursor: pointer;">edit</a>
+                            </td>
+                            <!-- <td>
+                                <a ng-click="vm.AddEditSegmentDialog($index,true,item)"
+                                    style="color: green;cursor: pointer;">edit</a>
+                            </td>
+
+                            <td>
+                                <a ng-click="vm.DeleteCompany(item)" style="color: green;cursor: pointer;">Add
+                                    Segment</a>
+                            </td>
+
+                            <td>
+                                <a ng-click="vm.DeleteCompany(item)" style="color: red;cursor: pointer;">delete</a>
+                            </td> -->
+
+
+
+                            <!-- <td>
+                                <a ng-click="vm.AddEditSegmentDialog($index,false,null)"
+                                    style="color: red;cursor: pointer;">edit</a>
+                            </td> -->
+
+
+                            <!-- <td class="start-date text-right">
+                                <div layout-algin="end center">
+                                    <md-menu>
+                                        <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                            <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                        </md-button>
+                                        <md-menu-content width="2">
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-click="vm.ViewCompaniesByBusinessDialog($event,false,business)">
+                                                    View Companies
+                                                </md-button>
+                                            </md-menu-item>
+
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-click="vm.AddEditCompaniesDialog($event,false,business)">
+                                                    Add Company
+                                                </md-button>
+                                            </md-menu-item>
+                                            
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-click="vm.AddEditBusinessAndCompanies($event,true,business)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.DeleteBusinesses(business)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+                                        </md-menu-content>
+                                    </md-menu>
+                                </div>
+                            </td> -->
+                        </tr>
+
+                    </center>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+</div>

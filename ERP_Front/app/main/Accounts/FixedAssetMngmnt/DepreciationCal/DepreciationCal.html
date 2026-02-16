@@ -1,0 +1,149 @@
+<div id="DepreciationCal" class="page-layout simple tabbed">
+
+    <div style="text-align: center;">
+        <md-container>
+            <label>From</label>
+            <md-datepicker ng-model="vm.StartDate"></md-datepicker>
+        </md-container>
+
+        <md-container>
+            <label>To</label>
+            <md-datepicker ng-model="vm.EndDate"></md-datepicker>
+        </md-container>
+        <md-button class="md-raised md-accent" ng-click="vm.GetOperatingFixedAssetDepreciationReport()">
+            Submit
+        </md-button>
+
+    </div>
+
+    <!-- <md-input-container ng-if="vm.UserInfoObj.UserTypeID == vm.UserTypes.MASTER" style="width:33%">
+        <label>Financial Year</label>
+        <md-select multiple ng-disabled="vm.IsEdit == true" required name="financialYear"
+            ng-model="vm.SelectedFinIDList">
+            <md-option ng-value="finance" ng-repeat="finance in vm.FinanCialYear">
+                {{finance.FinancialYearStartDate |date}} - {{finance.FinancialYearEndDate |date}}
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <!-- <div class="table-title">
+            Trial Balance
+        </div> -->
+
+        <div style="text-align: center" ng-if="vm.FixedAssetDepList.length > 0 && vm.IsLoading == false">
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-file-excel"></md-icon>
+            </md-button>
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-printer"></md-icon>
+            </md-button>
+
+        </div>
+        <div id="tableDivId">
+            <table ng-if="vm.FixedAssetDepList.length > 0" style="width: 100%;" id="PrintDiv" class="simple"
+                ms-responsive-table>
+                <style>
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    }
+                </style>
+                <thead>
+                    <tr>
+                        <th style="text-align: center;" colspan="4">
+                            <div style="text-align: center;">
+                                <h5 style="margin: 0px;padding-top: 30px;">
+                                    UNIVERSITY OF SCIENCE & TECHNOLOGY BANNU
+                                    <br>
+                                    Declining Depreciation Report(Beta)
+                                    <br>
+                                    AS AT {{vm.TodayDate |date}}
+                                </h5>
+                            </div>
+                        </th>
+                    </tr>
+
+                    <tr>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Title
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Depreciation%
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Code
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Total Depreciation Amount({{vm.StartDate | date}} to {{vm.EndDate | date}})
+                        </th>
+
+                    </tr>
+
+
+
+                </thead>
+                <tbody ng-repeat="FixedAssetDep in vm.FixedAssetDepList track by $index">
+                    <tr style="background-color:lightgreen">
+                        <td class="yawar_tdBorder">
+                            <b>
+                                {{FixedAssetDep.ChartOfAccountsLevel4Title}}
+                            </b>
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{FixedAssetDep.DepreciationPercentage}}%
+                        </td>
+
+                        <td class="yawar_tdBorder">
+
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{FixedAssetDep.TotalDepreciationAmount | number:2}}
+                        </td>
+                    </tr>
+                    <tr ng-repeat="Level5 in FixedAssetDep.Level5COAList track by $index">
+                        <td class="yawar_tdBorder">
+                                {{Level5.ChartOfAccountsTitle}}
+                                <span ng-if="Level5.UtilizationCode != null">
+                                    ({{Level5.UtilizationCode}})
+                                </span>
+                        </td>
+                        <td class="yawar_tdBorder">
+                            <!-- {{Level5.ChartOfAccountsCode}} -->
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{Level5.ChartOfAccountsCode}}
+                        </td>
+
+                        <td class="yawar_tdBorder">
+                            {{Level5.DepreciationAmount | number:2}}
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <md-progress-linear ng-if="vm.IsLoading " diameter="20" class="accent"></md-progress-linear>
+        <!-- <center>
+            <md-button class="accent primary raised" ng-if=" vm.IsLoadMore == true"
+                ng-click="vm.GetTrialBalanceReport(false,vm.StartDate,vm.EndDate)">
+                Load more
+            </md-button>
+        </center> -->
+
+        <p style="text-align: center;" ng-if="vm.FixedAssetsScheduleList.length == 0">
+            data not found
+        </p>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

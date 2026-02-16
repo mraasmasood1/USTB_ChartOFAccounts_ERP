@@ -1,0 +1,143 @@
+<style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+</style>
+<md-dialog style="width: 30%;" class="contact-dialog" aria-label="Add New Faculty Member">
+    <div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+        <md-toolbar class="md-accent md-hue-2">
+            <div class="md-toolbar-tools" layout="row" layout-align="space-between center">
+                <span class="title" ng-if="!vm.IsEdit">Add Company</span>
+                <span class="title" ng-if="vm.IsEdit">Edit Company</span>
+                <md-button layout-align="end center" class="md-icon-button" ng-click="vm.closeDialog()">
+                    <md-icon md-font-icon="icon-close" aria-label="Close dialog"></md-icon>
+                </md-button>
+            </div>
+
+        </md-toolbar>
+
+        <md-content scrollable>
+            <div class="form-wrapper md-whiteframe-1dp flex">
+
+                <form name="basicForm" class="form" novalidate>
+
+                    <div layout="column" layout="row">
+
+
+
+
+                        <md-input-container class="zero-height" style="width:100%">
+                            <label>Company Name</label>
+                            <input ng-model="vm.CompanyObj.CompanyName" type="text" />
+                        </md-input-container>
+
+
+
+                        <md-input-container class="zero-height" style="width:100%">
+                            <label>Business</label>
+                            <md-select ng-model="vm.CompanyObj.BusinessID">
+                                <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                                    {{business.BusinessName}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+                        <md-input-container class="zero-height" style="width:100%">
+                            <label>Company Type</label>
+                            <md-select ng-model="vm.CompanyObj.CompanyTypeID">
+                                <md-option ng-value="type.CompanyTypeID" ng-repeat="type in vm.CompanyTypes">
+                                    {{type.CompanyTypeTitle}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+                        
+                        <!-- <md-input-container class="zero-height" style="width:100%">
+                            <label>Financial Year</label>
+                            <input ng-model="vm.CompanyObj.CompanyFinancialYearID" type="month" />
+                            
+                        </md-input-container> -->
+
+                        <div>
+                            <!-- <h4 style="text-align: center;">Select Financial year</h4> -->
+                            <!-- <md-input-container class="zero-height" flex="45">
+                                <label>From Day</label>
+                                <input ng-model="vm.CompanyObj.FinancialYearStartDay" type="number" />
+
+                            </md-input-container> -->
+                            <md-input-container class="zero-height" style="width: 100%;">
+                                <label> Financial year</label>
+                                <md-select ng-model="vm.CompanyObj.FinancialYearID">
+                                    <md-option ng-value="year.FinancialYearID" ng-repeat="year in vm.FinanCialYear">
+                                        {{year.FinancialYear}}
+                                    </md-option>
+                                </md-select>
+
+                            </md-input-container>
+
+                        </div>
+
+                        <!-- <div>
+                            <md-input-container class="zero-height" flex="45">
+                                <label>To Day</label>
+                                <input ng-model="vm.CompanyObj.FinancialYearEndDay" type="number" />
+
+                            </md-input-container>
+                            <md-input-container class="zero-height" flex="45">
+                                <label>To Month</label>
+                                
+                                <md-select ng-model="vm.CompanyObj.FinancialYearEndMonth">
+                                    <md-option ng-value="month.id" ng-repeat="month in vm.Months">
+                                        {{month.Month}}
+                                    </md-option>
+                                </md-select>
+
+                            </md-input-container>
+
+                        </div> -->
+
+                        <md-input-container class="zero-height" style="width:100%">
+                            <label>Currency</label>
+                            <md-select ng-model="vm.CompanyObj.CompanyHomeCurrencyID">
+                                <md-option ng-value="currency.CompanyHomeCurrencyID"
+                                    ng-repeat="currency in vm.Currencies">
+                                    {{currency.CompanyHomeCurrencyTitle}}
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+
+
+
+
+
+
+                    </div>
+
+
+
+                    <div layout="row" layout-align="end center">
+                        <md-button type="submit" ng-click="vm.AddEditOrDeleteCompanies()"
+                            class="md-raised md-accent p-5" aria-label="Submit"
+                            ng-disabled="basicForm.$invalid || submitBtnActive == true ">
+                            <!-- ng-disabled="basicForm.$invalid || submitBtnActive == true || vm.ProgrammeFeeObj.FileList.length == 0"> -->
+
+                            <span ng-if="!submitBtnActive">Submit</span>
+                            <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                            </md-progress-circular>
+
+                        </md-button>
+                    </div>
+
+                </form>
+
+            </div>
+        </md-content>
+
+    </div>
+    </div>
+</md-dialog>

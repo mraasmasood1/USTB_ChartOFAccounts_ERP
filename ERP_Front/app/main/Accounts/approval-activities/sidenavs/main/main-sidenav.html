@@ -1,0 +1,51 @@
+<!-- SIDENAV HEADER -->
+<div class="header" layout="column" layout-align="space-between">
+    <div class="logo" layout="row" layout-align="start center">
+        <span class="logo-icon">
+            <md-icon md-font-icon="icon-cube-outline" class="s24 white-fg"></md-icon>
+        </span>
+        <span class="logo-text white-fg" style="font-size: 15px;">Vouchers Approval</span>
+    </div>
+</div>
+<!-- / SIDENAV HEADER -->
+
+<!-- SIDENAV CONTENT -->
+<md-content class="content" flex ms-scroll>
+
+    <div class="add-task-button">
+
+     
+     
+    </div>
+
+    <div class="navigation-simple" layout="column">
+     
+       
+        <div class="item subheader">
+            Filter
+        </div>
+
+        <md-button   ng-click="vm.SearchQuery = null;vm.GetTransactionsForApprovals(3,true)" class="item" aria-label="All Tasks" ng-class="{'selected':vm.showAllTasks}">
+            <div layout="row" layout-align="start center">
+                <md-icon md-font-icon="icon-checkbox-blank-circle" style="color:orange" class="s16 amber-green"></md-icon>
+                <span class="title">Pending</span>
+            </div>
+        </md-button>
+        <md-button   ng-click="vm.SearchQuery = null;vm.GetTransactionsForApprovals(1,true)" class="item" aria-label="All Tasks" ng-class="{'selected':vm.showAllTasks}">
+            <div layout="row" layout-align="start center">
+                <md-icon md-font-icon="icon-checkbox-blank-circle" style="color:green" class="s16 amber-green"></md-icon>
+                <span class="title">Approved</span>
+            </div>
+        </md-button>
+
+        <md-button   ng-click="vm.SearchQuery = null;vm.GetTransactionsForApprovals(2,true)" class="item" aria-label="All Tasks" ng-class="{'selected':vm.showAllTasks}">
+            <div layout="row" layout-align="start center">
+                <md-icon md-font-icon="icon-checkbox-blank-circle" style="color:#F14343" class="s16 amber-red"></md-icon>
+                <span class="title">Rejected</span>
+            </div>
+        </md-button>
+        
+    </div>
+
+</md-content>
+<!-- / SIDENAV CONTENT -->

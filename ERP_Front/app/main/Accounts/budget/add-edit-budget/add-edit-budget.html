@@ -1,0 +1,225 @@
+<div id="LedgerBalance" class="page-layout simple tabbed">
+
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row"
+        style="height: 85px !important;min-height: 85px !important;max-height: 85px !important;">
+
+        <div flex="100">
+        
+            <!-- <form ng-submit="vm.GetTrialBalanceReport(true,null,null)"> -->
+                Search
+                <md-icon  md-menu-align-target md-font-icon="icon-magnify" class="icon s24"></md-icon>
+                <input type="text" class="yawar_input" ng-model="vm.searchquery">
+                <!-- <input type="submit" style="display: none"> -->
+
+            <!-- </form> -->
+        </div>
+    </div>
+
+    <!-- <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Create Budget</div>
+           
+        </div>
+    </div> -->
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+
+    </div>
+
+
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <!-- <div class="table-title">
+            Budget
+        </div> -->
+
+
+        <form name="basicForm" class="form" novalidate>
+            <md-input-container class="zero-height" style="width:33%">
+                <label>Budget Type</label>
+                <md-select ng-model="vm.BudgetObj.BudgetTypeID">
+                    <md-option ng-value="BudgetType.BudgetTypeID" ng-repeat="BudgetType in vm.BudgetTypeLsit">
+                        {{BudgetType.BudgetTypeTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="width:33%">
+                <label> Financial year</label>
+                <!-- <md-select id="FinancialYearID"
+                   ng-model-options="{trackBy: '$value.FinancialYearID'}"
+                   ng-model="vm.BudgetObj.FinancialYearID"
+                   md-on-close="vm.SelectSeach = ''"
+                   md-container-class="selectdemoSelectHeader">
+                   <md-select-header class="demo-select-header">
+                       <input ng-model="vm.SelectSeach" placeholder="Search"
+                           aria-label="Chart Of Account" ng-keydown="$event.stopPropagation()"
+                           type="search" class="demo-header-searchbox md-text">
+
+
+                   </md-select-header>
+                   <md-optgroup label="ChartOfAccount">
+                       <md-option ng-value="year.FinancialYearID"
+                           ng-repeat="year in  vm.FinancialYear  | filter:vm.SelectSeach">
+                           {{year.FinancialYear}}
+                       </md-option>
+                   </md-optgroup>
+               </md-select> -->
+                <md-select ng-model="vm.BudgetObj.FinancialYearID">
+                    <md-option ng-value="year.FinancialYearID" ng-repeat="year in vm.FinancialYear">
+                        {{year.FinancialYear}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+
+            <!-- LEVEL_FOUR: 5,
+            LEVEL_FIVE: 6 -->
+            <md-input-container ng-if="vm.IsEdit == false" class="zero-height" style="width:33%">
+                <label>Levels</label>
+
+                <md-select ng-disabled="vm.BudgetObj.FinancialYearID == null"
+                    ng-model="vm.BudgetObj.ChartOfAccountsLevelID" ng-change="vm.GetChartOfAccountsForBudgetCreation()"
+                    required>
+                    <!-- <md-option ng-value="level.ChartOfAccountsLevelID" ng-repeat="level in vm.Levels">
+                        {{level.ChartOfAccountsLevelTitle}}
+                    </md-option> -->
+
+                    <md-option ng-value="vm.ChartOfAccountLevels.LEVEL_FOUR">
+                        Level - 4
+                    </md-option>
+
+                    <md-option ng-value="vm.ChartOfAccountLevels.LEVEL_FIVE">
+                        Level - 5
+                    </md-option>
+
+                </md-select>
+            </md-input-container>
+
+
+            <!-- <md-input-container style="width:33%">
+                <label>Select Chart Of Account</label>
+                <md-select multiple required ng-model-options="{trackBy: '$value.ChartOfAccountsID'}"
+                    ng-model="vm.BudgetObj.BudgetsList" md-on-close="vm.ChartOfAccountsearch = ''"
+                    md-container-class="selectdemoSelectHeader">
+                    <md-select-header class="demo-select-header">
+                        <input ng-model="vm.ChartOfAccountsearch" aria-label="Chart Of Account " type="search"
+                            placeholder="Ex. Cash in Hand" class="demo-header-searchbox md-text">
+                    </md-select-header>
+                    <md-optgroup label="ChartOfAccount">
+                        <md-option ng-value="ChartOfAccount"
+                            ng-repeat="ChartOfAccount in vm.ChartOfAccountList | filter:vm.ChartOfAccountsearch">
+                            {{ChartOfAccount.ChartOfAccountsTitle}}
+                        </md-option>
+                    </md-optgroup>
+                </md-select>
+            </md-input-container> -->
+
+            <div layout="row" layout-align="end center">
+                <md-button type="submit" ng-click="vm.AddEditOrDeleteChartOfAccountsBudget()"
+                    class="md-raised md-accent p-5" aria-label="Submit"
+                    ng-disabled="basicForm.$invalid || vm.submitBtnActive == true">
+
+                    <span ng-if="!vm.submitBtnActive">Submit</span>
+                    <md-progress-circular ng-if="vm.submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                    </md-progress-circular>
+
+                </md-button>
+            </div>
+
+            <center>
+                <!-- ng-if="vm.submitBtnActive" -->
+                <md-progress-linear ng-if="vm.submitBtnActive" class="md-accent md-hue-3 md-primary" md-diameter="50px">
+                </md-progress-linear>
+            </center>
+
+
+            <div class="simple-table-container md-whiteframe-4dp">
+
+                <table style="width: 100%;" class="simple" ms-responsive-table>
+                    <thead>
+                        <center>
+                            <tr>
+                                <th class="name">
+
+                                    <!-- <md-checkbox ng-model="vm.SelecAllBudget">
+                                        Select All
+                                    </md-checkbox> -->
+                                </th>
+                                <th class="name">Sr #</th>
+                                <!-- <th class="name">Account Code</th> -->
+                                <th class="name">Parent</th>
+                                
+                                <th class="text-left">Account Description </th>
+                                <th class="text-left">Budget Code</th>
+                                <th class="text-left">Budget Description (optional)</th>
+                                <th class="text-left">Budget Amount</th>
+                            </tr>
+                        </center>
+                    </thead>
+
+
+                    <tbody>
+                        <center>
+                            <tr ng-repeat="data in vm.ChartOfAccountList | orderBy:['-checked','BudgetSelected']:true | filter:vm.searchquery">
+
+                                <td class="name">
+                                    <md-checkbox ng-change="vm.CheckIsSubmitButtonAllow($index,data.BudgetSelected)"
+                                        ng-model="data.BudgetSelected">
+                                    </md-checkbox>
+                                </td>
+
+                                <td class="name">{{$index + 1}}</td>
+                                <!-- <td class="name">{{data.ChartOfAccountWithParentCode}}</td> -->
+                                <td class="name">{{data.COAParentTitle}}</td>
+
+
+                                
+                                <td class="text-left">{{data.ChartOfAccountsTitle}}</td>
+                                <td class="text-left">
+
+                                    <input style="border: solid 1px;" 
+                                        ng-disabled="data.BudgetSelected == false" placeholder="enter budget code"
+                                        ng-model="data.BudgetCode" type="text" />
+
+                                </td>
+                                <td class="text-left">
+
+                                    <input style="border: solid 1px;" 
+                                        ng-disabled="data.BudgetSelected == false"
+                                        placeholder="enter budget description" ng-model="data.BudgetDescription"
+                                        type="text" />
+
+                                </td>
+                                <td class="text-left">
+
+                                    <input style="border: solid 1px;" ng-disabled="data.BudgetSelected == false"
+                                        ng-required="data.BudgetSelected == true" placeholder="enter budget"
+                                        ng-model="data.Budget" type="number" />
+
+                                </td>
+
+                            </tr>
+                        </center>
+                    </tbody>
+                </table>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

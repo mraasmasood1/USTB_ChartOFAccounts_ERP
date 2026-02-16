@@ -1,0 +1,257 @@
+<div id="TrialBalance" class="page-layout simple tabbed">
+
+
+    <div class="header md-accent-bg" layout="row"
+        style="height: 85px !important;min-height: 85px !important;max-height: 85px !important;">
+
+        <!-- <div flex="100">
+            <form ng-submit="vm.GetTrialBalanceReport(true,null,null)">
+                Search
+                <md-icon ng-click="vm.GetTrialBalanceReport(true,null,null)" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+
+                <input type="text" class="yawar_input" ng-model="vm.searchquery">
+                <input type="submit" style="display: none">
+
+            </form>
+        </div> -->
+    </div>
+
+
+    <!-- <md-container>
+        <label>From</label>
+        <md-datepicker ng-model="vm.StartDate"></md-datepicker>
+    </md-container>
+
+    <md-container>
+        <label>To</label>
+        <md-datepicker ng-model="vm.EndDate"></md-datepicker>
+    </md-container>
+
+    <md-select ng-model="vm.SelectedChartOfAccount">
+        <md-option ng-value="cb" ng-repeat="cb in vm.ChartOfAccountList">
+            {{cb.Level3_4Title}}
+        </md-option>
+    </md-select>
+
+    <md-button class="md-raised md-accent"
+        ng-click="vm.GetTransactionDetails(vm.SelectedChartOfAccount.ChartOfAccountsID,vm.StartDate,vm.EndDate)">
+        Submit
+    </md-button> -->
+
+    <md-button flex class="md-raised md-accent" ng-click="vm.AddStatement()">
+        Add Reconciliation Statement
+    </md-button>
+
+    <!-- <md-button ng-click="vm.IsEdit = !vm.IsEdit" flex class="md-raised md-accent" ng-click="vm.AddStatement()">
+
+        <span ng-if="vm.IsEdit == false">
+            Edit
+        </span>
+
+        <span ng-if="vm.IsEdit == true">
+            Cancel
+        </span>
+    </md-button>
+    <md-button ng-if="vm.IsEdit == true" ng-click="vm.UpdateStatement()" flex class="md-raised md-accent" ng-click="vm.AddStatement()">
+        Submit
+
+    </md-button> -->
+    <div class="simple-table-container md-whiteframe-4dp">
+
+
+        <div style="text-align: center" ng-if="vm.Details.TransactionDetailsList.length > 0 && vm.IsLoading == false">
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-file-excel"></md-icon>
+            </md-button>
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-printer"></md-icon>
+            </md-button>
+
+        </div>
+
+
+
+
+        <div id="PrintDiv">
+
+            <div style="margin:auto;width: 90%">
+                <div style="float: left;width: 10%;">
+                    <img style="width:90px;" src="assets/logo/favicon3.png" />
+                </div>
+                <div style="float: left;width: 90%;text-align: center;">
+
+                    <h3 style="margin: 0px !important;">
+                        University of Science & Technology Bannu
+                    </h3>
+                    <div>
+                        Bank Reconciliation Statement
+                    </div>
+                    <div>
+                        {{vm.SelectedChartOfAccount.lvl5Title}}
+                    </div>
+
+                    <!-- <h3 style="text-align: center;margin-top: 0px">
+                        Tr No: {{vm.TransactionObj.TransactionNumber}}
+                    </h3> -->
+
+                </div>
+            </div>
+            <div style="clear: both;"></div>
+
+          
+
+            <table style="width: 100%;" class="simple" ms-responsive-table>
+                <style>
+                    .yawar_heading {
+                        color: #32c5d2 !important;
+                    }
+
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    }
+
+                    td {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        vertical-align: top;
+                    }
+
+                    table {
+                        border-collapse: collapse;
+                        border-spacing: 0;
+                    }
+                </style>
+                <thead>
+
+                    <tr>
+                        <th style="width: 5;" class="yawar_heading yawar_tdBorder">
+                            Sr.No
+                        </th>
+                        <th style="width: 70;" class="yawar_heading yawar_tdBorder">
+                            Description
+                        </th>
+
+                        <th style="width: 5;" class="yawar_heading yawar_tdBorder">
+                            Start Date
+                        </th>
+                        <th style="width: 5;" class="yawar_heading yawar_tdBorder">
+                            End Date
+                        </th>
+                        <th style="width: 20;" class="yawar_heading yawar_tdBorder">
+                            Date
+                        </th>
+                        <th style="width: 5;" class="yawar_heading yawar_tdBorder">
+                            Amount
+                        </th>
+                        <th style="width: 5;" class="yawar_heading yawar_tdBorder">
+                            Details
+                        </th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+                    <center>
+                        <tr ng-repeat="list in vm.BankReconciliationList">
+                            <td style="width: 5;" class="yawar_tdBorder">
+                                {{$index +1}}
+                            </td>
+
+                            <td style="width: 60;" class="yawar_tdBorder">
+                                {{list.ReconcilationTitle}}
+
+                                <span ng-if="vm.IsEdit == false">
+                                    {{list.ReconcilationTitle}}
+                                </span>
+
+
+                                <input ng-model="list.ReconcilationTitle" ng-if="vm.IsEdit == true" />
+                            </td>
+
+                            <td style="width: 5;" class="yawar_tdBorder">
+
+                                {{list.StartDate |date}}
+                                <!-- <span ng-if="vm.IsEdit == false">
+                                    {{list.StartDate |date}}
+                                </span>
+
+
+                                <input type="date" ng-model="list.StartDate" ng-if="vm.IsEdit == true" /> -->
+                            </td>
+
+                            <td style="width: 5;" class="yawar_tdBorder">
+
+                                {{list.EndDate |date}}
+                                <!-- <span ng-if="vm.IsEdit == false">
+                                    {{list.EndDate |date}}
+                                </span>
+
+
+                                <input type="date" ng-model="list.EndDate" ng-if="vm.IsEdit == true" /> -->
+                            </td>
+                            <td style="width: 20;" class="yawar_tdBorder">
+                                {{list.ReconcilationAddedDatetime |date}}
+                            </td>
+
+                            <td style="width: 5;" class="yawar_tdBorder">
+
+
+
+                                <span ng-if="vm.IsEdit == false">
+                                    <!-- {{list.bankStatementBalance |number :2}}  -->
+                                    <span ng-if="list.bankStatementBalance < 0">
+                                        ({{(list.bankStatementBalance * -1) | number :2}})
+                                    </span>
+
+                                    <span ng-if="list.bankStatementBalance >= 0">
+                                        {{ list.bankStatementBalance | number :2}}
+                                    </span>
+                                </span>
+
+
+                                <input type="number" ng-model="list.bankStatementBalance" ng-if="vm.IsEdit == true" />
+                            </td>
+                            <td>
+                                <md-button ng-click="vm.Statementdetails(list)" class="md-accent md-raised">
+                                    Details
+                                </md-button>
+
+                                <md-button ng-click="vm.DeleteStatement(list,$index)" class="md-accent md-raised">
+                                    Delete
+                                </md-button>
+                            </td>
+
+                        </tr>
+
+
+
+                    </center>
+                </tbody>
+            </table>
+        </div>
+        <md-progress-linear ng-if="vm.IsLoading " diameter="20" class="accent"></md-progress-linear>
+        <!-- <center>
+            <md-button class="accent primary raised" ng-if=" vm.IsLoadMore == true"
+                ng-click="vm.GetTrialBalanceReport(false,vm.StartDate,vm.EndDate)">
+                Load more
+            </md-button>
+        </center> -->
+
+        <p style="text-align: center;" ng-if="vm.TrialBalanceList.length == 0">
+            data not found
+        </p>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

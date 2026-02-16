@@ -1,0 +1,103 @@
+<div id="home-page" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Company Types</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+        <!-- <div layout="row" layout-wrap>
+
+            </div> -->
+
+
+        <md-button type="submit" ng-click="vm.AddEditOrDeleteCompanyTypes($event,false,null)"
+            class="md-raised md-accent p-5" aria-label="Submit"
+            ng-disabled="basicForm.$invalid || basicForm.$pristine || submitBtnActive == true">
+            <center>
+                <span ng-if="!submitBtnActive">Add Company Types</span>
+                <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                </md-progress-circular>
+            </center>
+        </md-button>
+
+        <div ng-if="vm.BatchList.length == 0" layout-align="center center" layout="row">
+            <label style="color:#969696;font-size:20px">no Session added</label>
+        </div>
+
+        <div class="simple-table-container md-whiteframe-4dp">
+            <div class="table-title">
+                Company Types
+            </div>
+
+            <table class="simple" ms-responsive-table>
+                <thead>
+                    <center>
+                        <tr>
+                            <th>Type</th>
+                            <th>Added on</th>
+                            <th class="text-right">Action</th>
+
+                        </tr>
+                    </center>
+                </thead>
+                <!--
+                        <tfoot>
+                            <tr>
+                                <td></td>
+                            </tr>
+                        </tfoot>-->
+
+                <tbody>
+                    <center>
+                        <tr ng-repeat="type in vm.CompanyTypes">
+                            <td class="name">{{type.CompanyTypeTitle}}</td>
+                            
+                            <td >{{type.CompanyTypeAddedDatetime|date}}</td>
+
+
+                            <td class="start-date text-right">
+                                <div layout-algin="end center">
+                                    <md-menu>
+                                        <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                            <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                        </md-button>
+                                        <md-menu-content width="2">
+
+                                        
+
+                                            <md-menu-item>
+                                                <md-button
+                                                    ng-click="vm.AddEditOrDeleteCompanyTypes($event,true,type)">
+                                                    Edit
+                                                </md-button>
+                                            </md-menu-item>
+                                            <!-- <md-menu-item>
+                                                <md-button ng-click="vm.DeleteCompanyTypes(type)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item> -->
+                                        </md-menu-content>
+                                    </md-menu>
+                                </div>
+                            </td>
+                        </tr>
+                    </center>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+</div>

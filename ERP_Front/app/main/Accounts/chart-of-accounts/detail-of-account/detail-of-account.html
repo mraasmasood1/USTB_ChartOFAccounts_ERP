@@ -1,0 +1,279 @@
+<div id="home-page" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <!-- <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Business Entities</div>
+        </div>
+    </div> -->
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+        <!-- <div layout="row" layout-wrap>
+
+            </div> -->
+        <!-- 
+        <div ng-if="vm.BatchList.length == 0" layout-align="center center" layout="row">
+            <label style="color:#969696;font-size:20px">no Session added</label>
+        </div> -->
+
+
+        <md-container>
+            <label>From</label>
+            <md-datepicker ng-model="vm.StartDateOfCurrentMonth"></md-datepicker>
+
+        </md-container>
+
+        <md-container>
+            <label>To</label>
+            <md-datepicker
+                ng-change="vm.GetTransactionDetails(null, vm.AccountDetailObj.ChartOfAccountsID, null,vm.StartDateOfCurrentMonth,vm.TodayDate)"
+                ng-model="vm.TodayDate"></md-datepicker>
+        </md-container>
+
+        <md-input-container>
+            <label>Date type</label>
+
+            <md-select ng-model="vm.DateType"
+                ng-change="vm.GetTransactionDetails(null, vm.AccountDetailObj.ChartOfAccountsID, null,vm.StartDateOfCurrentMonth,vm.TodayDate)">
+                <md-option ng-value="1">
+                    Voucher Date
+                </md-option>
+                <md-option ng-value="2">
+                    Entry Date
+                </md-option>
+            </md-select>
+        </md-input-container>
+        <md-button class="md-raised md-accent md-primary"
+            ng-click="vm.GetTransactionDetails(null, vm.AccountDetailObj.ChartOfAccountsID, null,vm.StartDateOfCurrentMonth,vm.TodayDate)">
+            Submit
+        </md-button>
+
+        <p style="text-align: center;" ng-if="vm.Details.length == 0">data not found</p>
+        <md-button style="padding: 0px;height: 30px;width: 30px;" ng-click="vm.ExportToExcel('PrintDiv')"
+            class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button>
+        <md-checkbox ng-model="vm.ShowTransactionNumberColumn">
+            Hide/Show Transaction number column
+        </md-checkbox>
+        <div id="PrintDiv" ng-if="vm.Details.length != 0" class="simple-table-container md-whiteframe-4dp">
+
+
+
+
+
+            <table class="simple" ms-responsive-table>
+                <thead>
+                    <center>
+                        <tr>
+                            <th></th>
+                            <th></th>
+
+                            <th colspan="4" class="text-center">
+                                <h3 style="text-align: center;padding-top: 3px;">
+                                    <p>
+                                        GENERAL LEDGER
+                                    </p>
+                                    <p style="color: blue;">
+                                        <!-- {{vm.Details[0].level4}} --- {{vm.AccountDetailObj.ChartOfAccountsTitle}} -->
+
+                                        {{vm.AccountDetailObj.Level3_4Title}}
+
+                                        <!-- {{vm.AccountDetailObj.ChartOfAccountWithParentCode}} -->
+                                    </p>
+                                </h3>
+                                <p style="text-align: center;">
+                                    FROM : <span style="color: maroon;">{{vm.StartDateOfCurrentMonth|date}}</span> TO :
+                                    <span style="color: maroon;"> {{vm.TodayDate|date}}</span>
+                                </p>
+                            </th>
+                        </tr>
+                        <tr>
+                            <th class="text-center">Voucher Dated</th>
+                            <!-- <th class="text-center">Entry Dated</th> -->
+                            <th ng-if="vm.ShowTransactionNumberColumn == true" class="text-center">Transaction No.</th>
+                            <th class="text-center">V No</th>
+                            <th class="text-center">Type</th>
+                            <th class="text-center">Narration</th>
+                            <th class="text-right">Debit</th>
+                            <th class="text-right">Credit</th>
+                            <th class="text-center">Balance</th>
+                        </tr>
+                    </center>
+                </thead>
+                <!--
+                        <tfoot>
+                            <tr>
+                                <td></td>
+                            </tr>
+                        </tfoot>-->
+
+                <tbody>
+                    <center>
+                        <tr>
+                            <td></td>
+                            <td ng-if="vm.ShowTransactionNumberColumn == true"></td>
+                    
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+
+                            <td class="text-right">
+                                <p>
+                                    <b>
+                                        Opening:
+                                    </b>
+                                </p>
+                            </td>
+                           
+                            <td class="text-center">
+
+                                <span ng-if="vm.TotalOpeningBalance == 0">
+                                    <b>
+                                        0
+                                    </b>
+                                </span>
+
+                                <span ng-if="vm.TotalOpeningBalance > 0">
+                                    <b>
+                                        {{vm.TotalOpeningBalance | number}}
+                                    </b>
+                                </span>
+                                <span ng-if="vm.TotalOpeningBalance < 0">
+                                    <b>
+                                        ({{ -1 * vm.TotalOpeningBalance | number}})
+                                    </b>
+                                </span>
+
+                            </td>
+                        </tr>
+
+                        <tr ng-repeat="detail in vm.Details.TransactionDetailsList">
+                            <td class="text-center">
+                                {{detail.VoucherDate |date}}
+                            </td>
+                            <!-- <td class="text-center">
+                                {{detail.TransactionDetailAddedDateTime |date}}
+                            </td> -->
+                            <td ng-if="vm.ShowTransactionNumberColumn == true" class="text-center">{{detail.TransactionNumber}}
+                            </td>
+                            <td class="text-center">{{detail.VoucherNumber}}</td>
+                            <td class="text-center">{{detail.VoucherTypeTitle}}</td>
+                            <td class="text-left">{{detail.TransactionNarration|date}}</td>
+                            <td class="text-right">{{detail.DebitAmount | number : 2}}</td>
+                            <td class="text-right">{{detail.CreditAmount | number : 2}}</td>
+
+                            <td class="text-center">
+
+
+
+                                <span ng-if="detail.AccumulateBalance == 0">
+                                    <b>
+                                        0
+                                    </b>
+                                </span>
+
+                                <span ng-if="detail.AccumulateBalance > 0">
+                                    <b>
+                                        {{detail.AccumulateBalance | number : 2}}
+                                    </b>
+                                </span>
+                                <span ng-if="detail.AccumulateBalance < 0">
+
+                                    <b>
+                                        ({{detail.AccumulateBalance * -1 | number : 2}})
+                                    </b>
+                                </span>
+                            </td>
+
+                            <!-- <td class="start-date text-right">
+                                <div layout-algin="end center">
+                                    <md-menu>
+                                        <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                            <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                        </md-button>
+                                        <md-menu-content width="2">
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.DeleteCampaignByCampaignID($event,batch)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.openAddBatchDialog($event,true,batch)">
+                                                    Add in Campuses
+                                                </md-button>
+                                            </md-menu-item>
+                                        </md-menu-content>
+                                    </md-menu>
+                                </div>
+                            </td> -->
+                        </tr>
+                        <tr style="background-color: lightgreen;">
+
+                            <td></td>
+                            <td ng-if="vm.ShowTransactionNumberColumn == true"></td>
+                            <td></td>
+                            
+                            <td></td>
+                            <td class="text-center">
+                                <b> Total </b>
+                            </td>
+
+                            <td class="text-right">
+                                <b>
+                                    {{vm.TotalDr | number}}
+                                </b>
+                            </td>
+                            <td class="text-right">
+                                <b>
+                                    {{vm.TotalCr | number}}
+                                </b>
+                            </td>
+
+                            <td class="text-center">
+
+                                {{vm.Details[vm.Details.length - 1].AccumulateBalance}}
+
+
+                            </td>
+
+                            <!-- <td class="start-date text-right">
+                                <div layout-algin="end center">
+                                    <md-menu>
+                                        <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                            <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                        </md-button>
+                                        <md-menu-content width="2">
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.DeleteCampaignByCampaignID($event,batch)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.openAddBatchDialog($event,true,batch)">
+                                                    Add in Campuses
+                                                </md-button>
+                                            </md-menu-item>
+                                        </md-menu-content>
+                                    </md-menu>
+                                </div>
+                            </td> -->
+                        </tr>
+                    </center>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+</div>

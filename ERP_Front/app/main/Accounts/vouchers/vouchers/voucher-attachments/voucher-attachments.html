@@ -1,0 +1,50 @@
+<style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+</style>
+<md-dialog style="width: 30%;" class="contact-dialog" aria-label="Add New Faculty Member">
+    <div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+        <md-toolbar class="md-accent md-hue-2">
+            <div class="md-toolbar-tools" layout="row" layout-align="space-between center">
+                <span class="title">Attachments</span>
+                <md-button layout-align="end center" class="md-icon-button" ng-click="vm.closeDialog()">
+                    <md-icon md-font-icon="icon-close" aria-label="Close dialog"></md-icon>
+                </md-button>
+            </div>
+
+        </md-toolbar>
+
+        <md-content scrollable>
+            <div class="form-wrapper md-whiteframe-1dp flex">
+
+                <div>
+                    <p style="text-align: center;" ng-if="vm.Files.length == 0">
+                        File(s) not available
+                    </p>
+                    <diV style="
+                    margin: 3px;
+                    background-color: #d3cfcf;
+                    color: black;
+                    padding: 8px;
+                " ng-repeat="file in vm.Files">
+                        {{file.DocumentFileName}}
+
+                        <a style="float: right;" target="_blank"
+                            ng-href="{{vm.UploadedFilePath + file.DocumentFileName}}" download>
+                            <md-icon style="color:darkslateblue" md-font-icon="icon-download"
+                                aria-label="download attachment" class="s16">
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </md-content>
+
+    </div>
+    </div>
+</md-dialog>

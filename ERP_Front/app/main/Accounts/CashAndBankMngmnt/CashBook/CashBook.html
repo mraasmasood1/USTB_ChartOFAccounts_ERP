@@ -1,0 +1,500 @@
+<div id="TrialBalance" class="page-layout simple tabbed">
+
+
+    <div class="header md-accent-bg" layout="row"
+        style="height: 85px !important;min-height: 85px !important;max-height: 85px !important;">
+
+        <div flex="100">
+            <form ng-submit="vm.GetTrialBalanceReport(true,null,null)">
+                Search
+                <md-icon ng-click="vm.GetTrialBalanceReport(true,null,null)" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+
+                <input type="text" class="yawar_input" ng-model="vm.searchquery">
+                <input type="submit" style="display: none">
+
+            </form>
+        </div>
+    </div>
+
+
+    <md-container>
+        <label>From</label>
+        <md-datepicker ng-model="vm.StartDate"></md-datepicker>
+    </md-container>
+
+    <md-container>
+        <label>To</label>
+        <md-datepicker ng-model="vm.EndDate"></md-datepicker>
+    </md-container>
+
+    <!-- <md-container>
+        <label>
+            Select Account
+        </label> -->
+    <!-- <md-select placeholder="Select Cash book" ng-model="vm.SelectedChartOfAccount">
+
+        <md-option ng-value="cb" ng-repeat="cb in vm.CashBookListFilter">
+            {{cb.lvl5Title}} ok
+        </md-option>
+    </md-select> -->
+
+    <md-input-container>
+        <label>Select Account</label>
+        <md-select ng-model="vm.SelectedChartOfAccount" md-on-close="vm.ChartOfAccountsearch = ''"
+            md-container-class="selectdemoSelectHeader">
+            <md-select-header class="demo-select-header">
+                <input ng-model="vm.ChartOfAccountsearch" aria-label="Chart Of Account " type="search"
+                    placeholder="Search" class="demo-header-searchbox md-text">
+            </md-select-header>
+
+            <md-optgroup label="ChartOfAccount">
+                <md-option ng-value="ChartOfAccount"
+                    ng-repeat="ChartOfAccount in vm.CashBookListFilter | filter:vm.ChartOfAccountsearch">
+                    {{ChartOfAccount.lvl5Title}}
+
+                </md-option>
+            </md-optgroup>
+        </md-select>
+    </md-input-container>
+
+    <!-- </md-container> -->
+
+
+
+    <md-button class="md-raised md-accent"
+        ng-click="vm.GetTransactionDetails(vm.SelectedChartOfAccount.lvl5CoaId, vm.StartDate, vm.EndDate)">
+        Submit
+    </md-button>
+
+
+
+    <div class="simple-table-container md-whiteframe-4dp">
+
+
+        <div style="text-align: center" ng-if="vm.Details.TransactionDetailsList.length > 0 && vm.IsLoading == false">
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-file-excel"></md-icon>
+            </md-button>
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-printer"></md-icon>
+            </md-button>
+
+        </div>
+
+
+
+
+        <div id="PrintDiv">
+
+            <div style="margin:auto;width: 90%">
+                <div style="float: left;width: 10%;">
+                    <img style="width:90px;" src="assets/logo/favicon3.png" />
+                </div>
+                <div style="float: left;width: 90%;text-align: center;">
+
+                    <h3 style="margin: 0px !important;">
+                        University of Science & Technology Bannu
+                    </h3>
+                    <div>
+                        Cash Book {{vm.SelectedChartOfAccount.lvl5Title}}
+                    </div>
+
+                    <!-- <h3 style="text-align: center;margin-top: 0px">
+                        Tr No: {{vm.TransactionObj.TransactionNumber}}
+                    </h3> -->
+
+                </div>
+            </div>
+            <div style="clear: both;"></div>
+
+            <table style="width: 100%;" class="simple" ms-responsive-table>
+                <style>
+                    /* .yawar_heading {
+                        color: #32c5d2 !important;
+                    }
+
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    } */
+
+                    td {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        vertical-align: top;
+                    }
+
+                    table {
+                        border-collapse: collapse;
+                        border-spacing: 0;
+                    }
+                </style>
+
+                <colgroup>
+                    <col class="yawar_tdBorder" style="width:2%;text-align: center;">
+                    <col class="yawar_tdBorder" style="width:2%;text-align: center;">
+                    <col class="yawar_tdBorder" style="width:4%;text-align: center;">
+
+                    <col class="yawar_tdBorder" style="width:41%;text-align: center;">
+
+                    <col class="yawar_tdBorder" style="width:2%;text-align: center;">
+                    <col class="yawar_tdBorder" style="width:2%;text-align: center;">
+                    <col class="yawar_tdBorder" style="width:4%;text-align: center;">
+
+                    <col class="yawar_tdBorder" style="width:41%;text-align: center;">
+
+                    <col class="yawar_tdBorder" style="width:2%;text-align: center;">
+                </colgroup>
+
+                <tr>
+                    <th colspan="3">
+
+                    </th>
+                    <th style="text-align: right;">
+                        Opening Balance <span style="border-bottom: solid 1px black;">{{vm.TotalOpeningBalance |
+                            number:2}}</span>
+                    </th>
+                </tr>
+                <tr>
+                    <th>Sr.No</th>
+                    <th>Voucher No</th>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Receipts</th>
+                    <th>Voucher No</th>
+                    <th>Date</th>
+                    <th>Receipts</th>
+                    <th>Payments</th>
+                </tr>
+
+                <tr ng-repeat="details in  vm.CashBookList">
+
+                    <td>
+                        {{$index +1}}
+                    </td>
+
+
+
+                    <td>
+                        {{details.DebitVoucherNo}}
+                    </td>
+
+                    <td>
+                        {{details.DebitVoucherDate | date}}
+                    </td>
+
+                    <td>
+                        {{details.DebitDesc}}
+                    </td>
+
+                    <td>
+                        
+
+                        <span ng-if="details.DebitAmount < 0">
+                            ({{(details.DebitAmount * -1) | number}})
+                        </span>
+    
+                        <span ng-if="details.DebitAmount >= 0">
+                            {{ details.DebitAmount | number}}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        {{details.CreditVoucherNo}}
+                    </td>
+
+                    <td>
+                        {{details.CreditVoucherDate | date}}
+                    </td>
+
+                    <td>
+                        {{details.CreditDesc}}
+                    </td>
+
+                    <td>
+                        
+
+                        <span ng-if="details.CreditAmount < 0">
+                            ({{(details.CreditAmount * -1) | number}})
+                        </span>
+    
+                        <span ng-if="details.CreditAmount >= 0">
+                            {{ details.CreditAmount | number}}
+                        </span>
+
+                    </td>
+
+                </tr>
+                <tr>
+                    <td>
+                    </td>
+
+
+
+                    <td>
+                    </td>
+
+                    <td>
+
+                    </td>
+
+                    <td>
+                        Total Receipts
+
+                    </td>
+
+                    <td>
+                        <!-- {{vm.TotalDr | number}} -->
+
+                        <span ng-if="vm.TotalDr < 0">
+                            ({{(vm.TotalDr * -1) | number}})
+                        </span>
+    
+                        <span ng-if="vm.TotalDr >= 0">
+                            {{ vm.TotalDr | number}}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                    </td>
+
+                    <td>
+
+
+                    </td>
+                    <td>
+                        Total Payments
+                    </td>
+                    <td>
+                        <!-- {{vm.TotalCr | number}} -->
+
+                        <span ng-if="vm.TotalCr < 0">
+                            ({{(vm.TotalCr * -1) | number}})
+                        </span>
+    
+                        <span ng-if="vm.TotalCr >= 0">
+                            {{ vm.TotalCr | number}}
+                        </span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="text-align: right;" colspan="8">
+                        Closing Balance
+                    </td>
+                    <td>
+                        {{(vm.TotalOpeningBalance + vm.TotalDr - vm.TotalCr) | number}}
+                    </td>
+                </tr>
+
+                <!--                
+
+                <colgroup>
+                    <col style="width:2%">
+                    <col style="width:2%">
+                    <col style="width:2%">
+
+                    <col style="width:43%">
+
+                    <col style="width:2%">
+                    <col style="width:2%">
+                    <col style="width:2%">
+
+                    <col style="width:43%">
+
+                    <col style="width:2%">
+
+                </colgroup> -->
+                <!-- <style>
+                    .yawar_heading {
+                        color: #32c5d2 !important;
+                    }
+
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    }
+
+                    td {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        vertical-align: top;
+                    }
+
+                    table {
+                        border-collapse: collapse;
+                        border-spacing: 0;
+                    }
+                </style>
+                <thead>
+
+
+                    <tr>
+                        <th colspan="8">
+
+                        </th>
+                        <th style="text-align: right;">
+                            Opening Balance <span style="border-bottom: solid 1px black;">{{vm.TotalOpeningBalance |
+                                number:2}}</span>
+                        </th>
+                    </tr>
+                    <tr>
+
+                        <td class="yawar_heading">
+                            Sr.No
+                        </td>
+
+                        <td class="yawar_heading">
+                            Voucher No
+                        </td>
+                        <td class="yawar_heading" style="width: 5%;">
+                            Date
+                        </td>
+
+                        <td class="yawar_heading">
+                            Description
+                        </td>
+
+
+                        <td class="yawar_heading">
+                            Receipts
+                        </td>
+
+                        <td class="yawar_heading">
+                            Voucher No
+                        </td>
+                        <td class="yawar_heading">
+                            Date
+                        </td>
+                        <td class="yawar_heading">
+                            Description
+                        </td>
+
+                        <td class="yawar_heading">
+                            Payments
+                        </td>
+
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+
+                    <tr ng-repeat="details in  vm.CashBookList">
+
+                        <td>
+                            {{$index +1}}
+                        </td>
+
+
+
+                        <td>
+                            {{details.DebitVoucherNo}}
+                        </td>
+
+                        <td>
+                            {{details.DebitVoucherDate | date}}
+                        </td>
+
+                        <td>
+                            {{details.DebitDesc}}
+                        </td>
+
+                        <td>
+                            {{details.DebitAmount}}
+                        </td>
+
+                        <td>
+                            {{details.CreditVoucherNo}}
+                        </td>
+
+                        <td>
+                            {{details.CreditVoucherDate | date}}
+                        </td>
+
+                        <td>
+                            {{details.CreditDesc}}
+                        </td>
+
+                        <td>
+                            {{details.CreditAmount}}
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+                        <td style="width: 2%;">
+                        </td>
+
+
+
+                        <td>
+                        </td>
+
+                        <td style="width: 43%;">
+                            Total Receipts
+                        </td>
+
+                        <td style="width: 2%;">
+                            {{vm.TotalDr}}
+                        </td>
+
+                        <td style="width: 2%;">
+                        </td>
+
+                        <td style="width: 43%;">
+                            Total Payments
+                        </td>
+
+                        <td style="width: 2%;">
+                            {{vm.TotalCr}}
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="text-align: right;" colspan="7">
+                            Closing Balance
+                        </td>
+                        <td>
+                            {{vm.TotalOpeningBalance + vm.TotalDr - vm.TotalCr}}
+                        </td>
+                    </tr>
+
+                    </tr>
+
+
+                </tbody> -->
+            </table>
+        </div>
+        <md-progress-linear ng-if="vm.IsLoading " diameter="20" class="accent"></md-progress-linear>
+        <!-- <center>
+            <md-button class="accent primary raised" ng-if=" vm.IsLoadMore == true"
+                ng-click="vm.GetTrialBalanceReport(false,vm.StartDate,vm.EndDate)">
+                Load more
+            </md-button>
+        </center> -->
+
+        <p style="text-align: center;" ng-if="vm.TrialBalanceList.length == 0">
+            data not found
+        </p>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

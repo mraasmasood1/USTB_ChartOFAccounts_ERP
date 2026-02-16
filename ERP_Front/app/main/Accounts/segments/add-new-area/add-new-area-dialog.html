@@ -1,0 +1,67 @@
+<md-dialog class="task-dialog"  aria-label="Add New Faculty Member">
+        <md-toolbar class="md-accent md-hue-2">
+                <div class="md-toolbar-tools" layout="row" layout-align="space-between center">
+                    <span class="title">Add Area</span>
+                    <md-button class="md-icon-button" ng-click="vm.closeDialog()">
+                        <md-icon md-font-icon="icon-close" aria-label="Close dialog"></md-icon>
+                    </md-button>
+                </div>
+            </md-toolbar>
+    <div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+
+
+        <!-- CONTENT -->
+        <!-- BASIC FORM -->
+        <md-content scrollable>
+            <div class="form-wrapper md-whiteframe-1dp flex">
+                <p ng-if="vm.Area.CityID == null" style="text-align:center">Select City</p>
+                <form ng-if="vm.Area.CityID != null" name="basicForm" class="form" novalidate>
+
+                    <div layout="column" layout="row">
+                        <!-- <md-input-container flex>
+                            <label>Area</label>
+                            <input ng-model="vm.Area.AreaTitle"  required />
+                        </md-input-container> -->
+
+                        <md-autocomplete name="gid" md-no-cache="true" md-input-name="presentaddressArea"
+                        md-input-minlength="2" md-selected-item="vm.PresentAddressAreaSelectedObj"
+                        md-search-text="vm.Area.AreaTitle"
+                        md-items="item in vm.SearchAreasbyCityIDAndQuery(vm.Area.AreaTitle)"
+                        md-item-text="vm.Area.AreaTitle" md-require-match
+                          md-floating-label="Area">
+                        <md-item-template>
+                            <span
+                                md-highlight-text="vm.PresentAddressAreaSelectedObj.AreaTitle">{{item.AreaTitle}}</span>
+                        </md-item-template>
+
+                        <!-- <div ng-messages="admissionqueryform.presentaddressArea.$error"
+                            ng-if="admissionqueryform.presentaddressArea.$touched">
+                            <div ng-message="required">You <b>must</b> have an area.</div>
+                            <div ng-message="md-require-match">Please select an existing area or
+                                add new area.</div>
+                        </div> -->
+                         
+
+                    </md-autocomplete>
+
+
+                    </div>
+                    
+                    <div layout="row" layout-align="end center">
+                        <md-button  type="submit" ng-click="vm.AddNewArea()" class="md-raised md-accent p-5" aria-label="Submit" 
+                        ng-disabled="basicForm.$invalid && vm.Area.AreaTitle == null">
+                            <center>
+                                <span ng-if="!submitBtnActive">Submit</span>
+                                <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px"></md-progress-circular>
+                            </center>
+                        </md-button>
+                    </div>
+                </form>
+
+            </div>
+        </md-content>
+
+        <!-- / BASIC FORM -->
+    </div>
+    </div>
+</md-dialog>

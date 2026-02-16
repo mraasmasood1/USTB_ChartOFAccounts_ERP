@@ -1,0 +1,443 @@
+<div id="TrialBalance" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <!-- <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px"></div>
+        </div>
+    </div> -->
+    <!-- / HEADER -->
+
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row"
+        style="height: 85px !important;min-height: 85px !important;max-height: 85px !important;">
+
+        <div flex="100">
+            <!-- okokok -->
+            <form ng-submit="vm.GetTrialBalanceReport(true,null,null)">
+                Search
+                <md-icon ng-click="vm.GetTrialBalanceReport(true,null,null)" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+
+                <input type="text" class="yawar_input" ng-model="vm.searchquery">
+                <input type="submit" style="display: none">
+
+            </form>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+
+
+
+    <!-- <md-container>
+        <label>From</label>
+        <md-datepicker ng-model="vm.StartDate"></md-datepicker>
+    </md-container>
+
+    <md-container>
+        <label>To</label>
+        <md-datepicker ng-model="vm.EndDate"></md-datepicker>
+    </md-container> -->
+
+    <!-- <md-input-container style="width:10%">
+        <label>Page Size</label>
+        <md-select ng-model="vm.Pagesize" >
+            <md-option ng-value="50" >
+                50
+            </md-option>
+            <md-option ng-value="100" >
+                100
+            </md-option>
+            <md-option ng-value="150" >
+                150
+            </md-option>
+            <md-option ng-value="200" >
+                200
+            </md-option>
+            <md-option ng-value="300" >
+                300
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+
+    <md-input-container class="zero-height" style="width:33%">
+        <label>Business</label>
+        <md-select ng-disabled="vm.IsEdit == true"
+            ng-change="vm.GetCompaniesBySearchQueryAndCode(vm.TransactionObj.BusinessID,true)"
+            ng-model="vm.TransactionObj.BusinessID">
+            <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                {{business.BusinessName}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+    <md-input-container style="width:33%">
+        <label>Company</label>
+        <md-select ng-disabled="vm.IsEdit == true" required name="Company"
+            ng-change="vm.GetFixedAssetsScheduleReport(vm.CompanyID,vm.FinancialID)" ng-model="vm.CompanyID">
+            <md-option ng-value="Company.CompanyID" ng-repeat="Company in vm.Companies">
+                {{Company.CompanyName}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+
+
+    <md-input-container style="width:33%">
+        <label>Financial Year</label>
+        <md-select ng-disabled="vm.IsEdit == true" required name="financialYear"
+            ng-change="vm.GetFixedAssetsScheduleReport(vm.CompanyID,vm.FinancialID)" ng-model="vm.FinancialID">
+            <md-option ng-value="finance.FinancialYearID" ng-repeat="finance in vm.FinanCialYear">
+                {{finance.FinancialYearStartDate |date}} - {{finance.FinancialYearEndDate |date}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+
+
+    <!-- <md-button class="md-raised md-accent" ng-click="vm.GetTrialBalanceReport(true, vm.StartDate, vm.EndDate)">
+        Submit
+    </md-button> -->
+
+
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <!-- <div class="table-title">
+            Trial Balance
+        </div> -->
+
+        <div style="text-align: center" ng-if="vm.TrialBalanceList.length > 0 && vm.IsLoading == false">
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-file-excel"></md-icon>
+            </md-button>
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-printer"></md-icon>
+            </md-button>
+
+        </div>
+        <div ng-if="vm.FixedAssetsScheduleList.length > 0" id="tableDivId">
+            <table style="width: 100%;" id="PrintDiv" class="simple" ms-responsive-table>
+                <style>
+                    .yawar_heading {
+                        color: #32c5d2 !important;
+                    }
+
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    }
+                </style>
+                <thead>
+
+                    <tr>
+                        <th class="yawar_heading yawar_tdBorder" colspan="11">
+                            ({{vm.FixedAssetsScheduleList[0].FinancialYearStart |date :'yyyy'}} -
+                            {{vm.FixedAssetsScheduleList[0].FinancialYearEnd |date: 'yyyy'}} )
+                        </th>
+                    </tr>
+                    <tr>
+                        <th class="yawar_heading yawar_tdBorder">
+
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder" colspan="4">
+                            COST
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder" colspan="4">
+                            Accumulated Depreciation
+                        </th>
+                        <th olspan="2">
+
+                        </th>
+                    </tr>
+                    <tr>
+
+                        <th class="yawar_heading yawar_tdBorder">Assets</th>
+                        <th class="yawar_heading yawar_tdBorder">As At
+                            {{vm.FixedAssetsScheduleList[0].FinancialYearStart |date}} </th>
+                        <th class="yawar_heading yawar_tdBorder">Additions</th>
+                        <th class="yawar_heading yawar_tdBorder">Disposals</th>
+
+                        <th class="yawar_heading yawar_tdBorder">As At
+                            {{vm.FixedAssetsScheduleList[0].FinancialYearEnd |date}} </th>
+                        <th class="yawar_heading yawar_tdBorder">As At
+                            {{vm.FixedAssetsScheduleList[0].FinancialYearStart |date}} </th>
+
+                        <th class="yawar_heading yawar_tdBorder">Depreciation for the year</th>
+
+                        <th class="yawar_heading yawar_tdBorder">Depreciation of disposals</th>
+                        <th class="yawar_heading yawar_tdBorder">As At
+                            {{vm.FixedAssetsScheduleList[0].FinancialYearEnd |date}} </th>
+                        <th class="yawar_heading yawar_tdBorder">Net Book Value as at
+                            {{vm.FixedAssetsScheduleList[0].FinancialYearEnd |date}} </th>
+                        <th class="yawar_heading yawar_tdBorder">Annual Depreciation rate %</th>
+
+
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+                    <center>
+                        <tr ng-repeat="FixedAssetsScheduleObj in vm.FixedAssetsScheduleList">
+                            <td class="yawar_tdBorder">{{FixedAssetsScheduleObj.AccountName}}</td>
+                            <td class="yawar_tdBorder">{{FixedAssetsScheduleObj.OpeningBalance}}</td>
+                            <td class=" yawar_tdBorder">
+
+                                <span ng-if="FixedAssetsScheduleObj.Additions < 0">
+                                    ({{(FixedAssetsScheduleObj.Additions * -1) | number}})
+                                </span>
+
+                                <span ng-if="FixedAssetsScheduleObj.Additions >= 0">
+                                    {{ FixedAssetsScheduleObj.Additions | number}}
+                                </span>
+
+
+
+                            </td>
+                            <td class=" yawar_tdBorder">
+                                <!-- ({{FixedAssetsScheduleObj.Disposals}}) -->
+
+                                <span ng-if="FixedAssetsScheduleObj.Disposals < 0">
+                                    ({{(FixedAssetsScheduleObj.Disposals * -1) | number}})
+                                </span>
+
+                                <span ng-if="FixedAssetsScheduleObj.Disposals >= 0">
+                                    {{ FixedAssetsScheduleObj.Disposals | number}}
+                                </span>
+                            </td>
+                            <td class=" yawar_tdBorder">
+                                <!-- {{(FixedAssetsScheduleObj.OpeningBalance + FixedAssetsScheduleObj.Additions) - FixedAssetsScheduleObj.Disposals}} ok -->
+                                <!-- {{vm.CalculateAsAt(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals)}} -->
+
+
+
+                                <span
+                                    ng-if="vm.CalculateAsAt(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals) < 0">
+                                    ({{(vm.CalculateAsAt(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals)
+                                    * -1)| number}})
+                                </span>
+
+                                <span
+                                    ng-if="vm.CalculateAsAt(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals) >= 0">
+                                    {{
+                                    vm.CalculateAsAt(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals)
+                                    | number}}
+                                </span>
+
+                            </td>
+                            <td class=" yawar_tdBorder">{{FixedAssetsScheduleObj.OpeningDepreciation}}</td>
+                            <td class=" yawar_tdBorder">{{FixedAssetsScheduleObj.DepreciationExpense}}</td>
+                            <td class=" yawar_tdBorder">
+                                <!-- {{FixedAssetsScheduleObj.AccumulatedDepreciation}} -->
+                                <span
+                                ng-if="FixedAssetsScheduleObj.AccumulatedDepreciation < 0">
+                                ({{(FixedAssetsScheduleObj.AccumulatedDepreciation
+                                * -1)| number}})
+                            </span>
+
+                            <span
+                                ng-if="FixedAssetsScheduleObj.AccumulatedDepreciation >= 0">
+                                {{
+                                FixedAssetsScheduleObj.AccumulatedDepreciation
+                                | number}}
+                            </span>
+                            </td>
+                            <td class=" yawar_tdBorder">{{(FixedAssetsScheduleObj.OpeningDepreciation +
+                                FixedAssetsScheduleObj.DepreciationExpense) -
+                                FixedAssetsScheduleObj.AccumulatedDepreciation}}</td>
+
+
+
+                            <td class=" yawar_tdBorder">
+
+
+                                <span
+                                    ng-if="vm.CalculateNetBookValue(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals,FixedAssetsScheduleObj.OpeningDepreciation,FixedAssetsScheduleObj.DepreciationExpense,FixedAssetsScheduleObj.AccumulatedDepreciation) < 0">
+                                    ({{(vm.CalculateNetBookValue(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals,FixedAssetsScheduleObj.OpeningDepreciation,FixedAssetsScheduleObj.DepreciationExpense,FixedAssetsScheduleObj.AccumulatedDepreciation)
+                                    * -1)| number}})
+                                </span>
+
+                                <span
+                                    ng-if="vm.CalculateNetBookValue(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals,FixedAssetsScheduleObj.OpeningDepreciation,FixedAssetsScheduleObj.DepreciationExpense,FixedAssetsScheduleObj.AccumulatedDepreciation) >= 0">
+                                    {{
+                                    vm.CalculateNetBookValue(FixedAssetsScheduleObj.OpeningBalance,FixedAssetsScheduleObj.Additions,FixedAssetsScheduleObj.Disposals,FixedAssetsScheduleObj.OpeningDepreciation,FixedAssetsScheduleObj.DepreciationExpense,FixedAssetsScheduleObj.AccumulatedDepreciation)
+                                    | number}}
+                                </span>
+
+
+
+
+
+
+
+
+                                <!-- okok
+
+                                {{
+                                ((FixedAssetsScheduleObj.OpeningBalance + FixedAssetsScheduleObj.Additions) -
+                                FixedAssetsScheduleObj.Disposals)
+                                -
+                                (((FixedAssetsScheduleObj.OpeningDepreciation +
+                                FixedAssetsScheduleObj.DepreciationExpense) -
+                                FixedAssetsScheduleObj.AccumulatedDepreciation) * -1)}} -->
+
+                            </td>
+                            <td class=" yawar_tdBorder">{{FixedAssetsScheduleObj.ChartOfAccountsDepreciationPercentage}}
+                            </td>
+
+
+
+
+                        </tr>
+                        <tr style="background-color: lightgreen;">
+                            <td style="text-align: center;" class="yawar_tdBorder"> <b>Total</b></td>
+
+
+                            <td class=" yawar_tdBorder"><b>
+
+
+                                    <span ng-if="vm.TotalOfOpeningBalance < 0">
+                                        ({{(vm.TotalOfOpeningBalance
+                                        * -1)| number}})
+                                    </span>
+
+                                    <span ng-if="vm.TotalOfOpeningBalance >= 0">
+                                        {{
+                                        vm.TotalOfOpeningBalance
+                                        | number}}
+                                    </span>
+
+
+
+                                </b></td>
+                            <td class=" yawar_tdBorder"><b>{{vm.TotalAddition}}</b></td>
+
+                            <td class=" yawar_tdBorder"><b>{{vm.TotalDisposals}}</b></td>
+                            <td class=" yawar_tdBorder"><b>
+
+
+                                    <span ng-if="vm.TotalAfterAdditionAndDisposal < 0">
+                                        ({{(vm.TotalAfterAdditionAndDisposal
+                                        * -1)| number}})
+                                    </span>
+
+                                    <span ng-if="vm.TotalAfterAdditionAndDisposal >= 0">
+                                        {{
+                                        vm.TotalAfterAdditionAndDisposal
+                                        | number}}
+                                    </span>
+
+
+                                    <!-- {{vm.TotalAfterAdditionAndDisposal}} -->
+
+
+
+                                </b></td>
+                            <td class=" yawar_tdBorder"><b>
+
+                                    <!-- {{vm.TotalOpeningDepreciation}} -->
+
+                                    <span ng-if="vm.TotalOpeningDepreciation < 0">
+                                        ({{(vm.TotalOpeningDepreciation
+                                        * -1)| number}})
+                                    </span>
+
+                                    <span ng-if="vm.TotalOpeningDepreciation >= 0">
+                                        {{
+                                        vm.TotalOpeningDepreciation
+                                        | number}}
+                                    </span>
+
+                                </b></td>
+
+                            <td class=" yawar_tdBorder"><b>
+                                    <!-- {{vm.TotalDepreciationExpense}} -->
+                                    
+                                    <span ng-if="vm.TotalDepreciationExpense < 0">
+                                        ({{(vm.TotalDepreciationExpense
+                                        * -1)| number}})
+                                    </span>
+
+                                    <span ng-if="vm.TotalDepreciationExpense >= 0">
+                                        {{
+                                        vm.TotalDepreciationExpense
+                                        | number}}
+                                    </span>
+
+                                </b></td>
+
+                            <td class=" yawar_tdBorder">
+                                <!-- <b>{{vm.TotalAccumulatedDepreciation}}</b> -->
+
+                                <b>
+                                    <span ng-if="vm.TotalAccumulatedDepreciation < 0">
+                                        ({{(vm.TotalAccumulatedDepreciation
+                                        * -1)| number}})
+                                    </span>
+
+                                    <span ng-if="vm.TotalAccumulatedDepreciation >= 0">
+                                        {{
+                                        vm.TotalAccumulatedDepreciation
+                                        | number}}
+                                    </span>
+                                </b>
+                            </td>
+
+                            <td class=" yawar_tdBorder"><b> {{(vm.TotalOpeningDepreciation +
+                                    vm.TotalDepreciationExpense) - vm.TotalAccumulatedDepreciation}} </b></td>
+                            <td class=" yawar_tdBorder"><b>
+
+
+                                    <span ng-if="vm.TotalOfNetBookValue < 0">
+                                        ({{(vm.TotalOfNetBookValue
+                                        * -1)| number}})
+                                    </span>
+
+                                    <span ng-if="vm.TotalOfNetBookValue >= 0">
+                                        {{
+                                        vm.TotalOfNetBookValue
+                                        | number}}
+                                    </span>
+                                    <!-- {{vm.TotalOfNetBookValue}} -->
+
+
+                                </b></td>
+                            <td class=" yawar_tdBorder"></td>
+
+
+                        </tr>
+                    </center>
+                </tbody>
+            </table>
+        </div>
+        <md-progress-linear ng-if="vm.IsLoading " diameter="20" class="accent"></md-progress-linear>
+        <!-- <center>
+            <md-button class="accent primary raised" ng-if=" vm.IsLoadMore == true"
+                ng-click="vm.GetTrialBalanceReport(false,vm.StartDate,vm.EndDate)">
+                Load more
+            </md-button>
+        </center> -->
+
+        <p style="text-align: center;" ng-if="vm.FixedAssetsScheduleList.length == 0">
+            data not found
+        </p>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

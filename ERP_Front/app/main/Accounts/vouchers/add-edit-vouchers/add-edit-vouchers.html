@@ -1,0 +1,520 @@
+<!-- <style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+</style> -->
+
+<style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+
+    md-input-container:not(.md-input-has-value) input:not(:focus),
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-ampm-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-day-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-hour-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-millisecond-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-minute-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-month-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-second-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-week-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-year-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-text {
+        color: black !important;
+    }
+</style>
+
+<div id="home-page" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div ng-if="!vm.IsEdit" class="name" style="font-size:15px">CREATE NEW VOUCHER</div>
+            <div ng-if="vm.IsEdit" class="name" style="font-size:15px">EDIT VOUCHER</div>
+
+
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <!-- <div class="table-title">
+            Vouchers
+        </div> -->
+
+        <form name="basicForm" class="form" novalidate>
+
+
+            <md-input-container style="width: 24%;">
+                <label>Transaction #</label>
+                <input disabled name="TransactionNumber" ng-model="vm.TransactionObj.TransactionNumber" type="text" />
+            </md-input-container>
+
+            <md-input-container style="width: 24%;">
+                <label>Voucher #</label>
+                <input disabled name="VNumber" ng-model="vm.TransactionObj.VoucherNumber" type="text" />
+            </md-input-container>
+
+            <md-input-container style="width:24%">
+                <label>Voucher Date</label>
+                <md-datepicker required name="VDate" md-min-date="vm.MinVoucherDate" md-max-date="vm.MaxVoucherDate"
+                    ng-change="vm.GetAvailableTransactionNumberAndVoucherNumber(vm.TransactionObj.VoucherTypeID,false)"
+                    ng-model="vm.TransactionObj.VoucherDate">
+                </md-datepicker>
+
+            </md-input-container>
+
+            <!-- <md-input-container style="width: 24%;">
+                <label>Cheque Number</label>
+                <input name="ChequeNumber" ng-model="vm.TransactionObj.ChequeNumber" type="text" />
+            </md-input-container> -->
+
+            <md-input-container class="zero-height" style="width:48%">
+                <label>Business</label>
+                <md-select ng-disabled="vm.IsEdit == true"
+                    ng-change="vm.GetCompaniesBySearchQueryAndCode(vm.TransactionObj.BusinessID,true)"
+                    ng-model="vm.TransactionObj.BusinessID">
+                    <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                        {{business.BusinessName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <md-input-container style="width:48%">
+                <label>Company</label>
+                <md-select ng-disabled="vm.IsEdit == true" required name="Company"
+                    ng-change="vm.GetSegmentsBySearchQueryAndCompanyID(vm.TransactionObj.CompanyID,true)"
+                    ng-model="vm.TransactionObj.CompanyID">
+                    <md-option ng-click="vm.setSelectedCompany(Company)" ng-value="Company.CompanyID"
+                        ng-repeat="Company in vm.Companies">
+                        {{Company.CompanyName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+
+            <md-input-container style="width:48%">
+                <label>Segment</label>
+                <md-select ng-disabled="vm.IsEdit == true" required name="Segment"
+                    ng-model="vm.TransactionObj.SegmentID">
+                    <md-option ng-value="segment.SegmentID" ng-repeat="segment in vm.Segments">
+                        {{segment.SegmentName}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+
+
+            <md-input-container style="width:48%">
+                <label>Voucher Type</label>
+                <md-select required name="VType"
+                    ng-change="vm.GetAvailableTransactionNumberAndVoucherNumber(vm.TransactionObj.VoucherTypeID,true)"
+                    ng-model="vm.TransactionObj.VoucherTypeID">
+                    <md-option ng-value="type.VoucherTypeID" ng-repeat="type in vm.VoucherTypes">
+                        {{type.VoucherTypeTitle}}
+                    </md-option>
+                </md-select>
+            </md-input-container>
+
+            <!-- <div ng-if="vm.Companies.length > 0" style="width:100%">
+                <p style="text-align: center;font-weight: bolder;">
+                    Financial Year ({{vm.FinancialYear.FinancialYear}})
+                </p>
+            </div> -->
+            <!--
+            <md-input-container style="width:48%">
+                <label>Capital/ Revenue</label>
+                <md-select required ng-model="vm.TransactionObj.IsCapital">
+                    <md-option ng-value="true">
+                        Capital
+                    </md-option>
+                    <md-option ng-value="false">
+                        Revenue
+                    </md-option>
+                </md-select>
+            </md-input-container> -->
+
+            <md-input-container style="width:48%">
+                <label>Financial Year</label>
+                <!-- <md-select ng-change="vm.GetChartOfAccountsBudgetForVoucher(i)" required -->
+                <md-select required ng-model="vm.TransactionObj.FinancialYearID">
+                    <md-option ng-value="year.FinancialYearID" ng-repeat="year in vm.FinancialYearList">
+                        {{year.FinancialYear}} <span ng-if="year.IsCurrentFinancialYear == true">(Current)</span>
+                    </md-option>
+
+                </md-select>
+            </md-input-container>
+
+
+
+            <!-- <md-input-container style="width:100%">
+                <label>Remarks</label>
+                <input required ng-model="vm.TransactionObj.TransactionNarration" value="1" type="text" />
+            </md-input-container> -->
+
+
+
+            <md-input-container style="width:100%"
+                ng-if="vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3">
+
+                <md-autocomplete name="gid" md-no-cache="true" md-input-name="DebitCreditRemarks"
+                    md-selected-item="vm.TransactionObj.DebitCreditRemarks" md-search-text="vm.DebitCreditSearchText"
+                    md-items="item in vm.GetVoucherDebitCreditRemarks(vm.DebitCreditSearchText)"
+                    md-item-text="vm.DebitCreditSearchText" md-selected-item-change="vm.SetText(true)"
+                    md-floating-label="{{ (vm.TransactionObj.VoucherTypeID == 2 ? ' Debitable Head' : 'Creditable Head')}}">
+                    <md-item-template>
+                        <span md-highlight-text="vm.TransactionObj.DebitCreditRemarks">{{item}}</span>
+                    </md-item-template>
+
+                    <div ng-messages="admissionqueryform.DebitCreditRemarks.$error"
+                        ng-if="admissionqueryform.DebitCreditRemarks.$touched">
+                        <div ng-message="required">You <b>must</b> have an Remarks.</div>
+                    </div>
+
+                </md-autocomplete>
+
+            </md-input-container>
+            <md-input-container style="width:100%">
+
+                <md-autocomplete name="gid" md-no-cache="true" md-input-name="Remarks"
+                    md-selected-item="vm.TransactionObj.TransactionNarration" md-search-text="vm.SearchText"
+                    md-items="item in vm.GetVoucherRemarks(vm.SearchText)" md-item-text="vm.SearchText"
+                    md-selected-item-change="vm.SetText(false)" md-floating-label="Remarks">
+                    <md-item-template>
+                        <span md-highlight-text="vm.TransactionObj.TransactionNarration">{{item}}</span>
+                    </md-item-template>
+
+                    <div ng-messages="admissionqueryform.Remarks.$error" ng-if="admissionqueryform.Remarks.$touched">
+                        <div ng-message="required">You <b>must</b> have an Remarks.</div>
+                    </div>
+
+                </md-autocomplete>
+
+            </md-input-container>
+
+
+            <label class="md-raised md-accent p-5" for="FILE" style="width:100%">
+                <div ng-if="!vm.isImageSelected" style="cursor:pointer;border:dotted 2px white;width:100%;">
+                    <p
+                        style="padding: 7px;color: rgb(255,255,255);background-color: rgb(0,150,136);width: 20%;border:solid 1px black;cursor: pointer;text-align: center;margin:0px">
+                        Add Supporting document
+                    </p>
+                </div>
+            </label>
+
+            <input onchange="angular.element(this).scope().vm.AddDocument(this)" id="FILE" style="display:none"
+                type="file" multiple />
+
+            <div class="attachment-list">
+                <div class="attachment" ng-repeat="file in vm.TransactionObj.SupportingDocuments" layout="row"
+                    layout-align="space-between center">
+                    <div>
+                        <span class="filename">{{file.DocumentFileName}}</span>
+                        <!-- <span class="filename" ng-if="file.OriginalFileName != null">{{file.OriginalFileName}}</span> -->
+                    </div>
+
+                    <md-button ng-click="vm.AddOrUpdateTransactionDocument(file,false,$index)" class="md-icon-button">
+                        <md-icon md-font-icon="icon-close" aria-label="delete attachment" class="s16"></md-icon>
+                    </md-button>
+                </div>
+                <div layout="row" ng-if="vm.fileLoading == true" layout-sm="column" layout-align="center center"
+                    aria-label="wait" style="height:40px;">
+                    <md-progress-circular md-diameter="20"></md-progress-circular>
+                </div>
+
+            </div>
+
+
+
+            <md-button ng-click="vm.AddEditChartOfAccount($event,false,null)" class="md-raised md-accent p-5">
+                <span>Add New Account</span>
+            </md-button>
+
+
+
+
+            <div ng-if="vm.IsFirstBankSelected == true" style="margin-top: 25px;">
+                <md-input-container style="width: 24%;margin-top: -5px;" class="zero-height">
+                    <label>Cheque Book</label>
+                    <md-select ng-change="vm.ChequeBookChanged()" ng-model="vm.SelectedChequeBookObj">
+                        <md-option style="margin-top: 12px;font-size: 13px;" ng-value="ChequBookObj"
+                            ng-repeat="ChequBookObj in vm.ChequBookList">
+                            <div style="border-top: 1px solid black;">
+                                <b> Cheque Range </b>
+                                ({{ChequBookObj.FirstChequeNumber}} - {{ChequBookObj.LastChequeNumber}})
+                                <br>
+                                <!-- <b> Description:</b>  {{ChequBookObj.Description}}
+                                <br> -->
+                                <b> Available Cheque No:</b> {{ChequBookObj.LatestUnusedChequeNumber}}
+
+
+                            </div>
+                        </md-option>
+                    </md-select>
+                </md-input-container>
+
+                <md-input-container style="width: 24%;">
+                    <label>Cheque #</label>
+                    <input ng-blur="vm.GetChequeDetails()" name="ChequeNumber" ng-model="vm.TransactionObj.ChequeNumber"
+                        type="number" />
+                </md-input-container>
+
+                <md-input-container style="width: 24%;">
+                    <label>Cheque Payee</label>
+                    <input ng-required="vm.TransactionObj.ChequeNumber != null" name="VNumber"
+                        ng-model="vm.TransactionObj.ChequePayeeTitle" type="text" />
+                </md-input-container>
+
+            </div>
+
+
+
+
+            <p style="color: red;text-align: center;"> {{vm.Error}}</p>
+            <table id="PrintDiv" style="width: 100%;">
+                <style>
+                    th,
+                    td {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center !important;
+
+                    }
+
+                    th {
+                        font-size: 12px;
+                    }
+
+
+                    .inputStyle {
+                        width: 100%;
+                        text-align: center;
+                    }
+
+                    .md-whiteframe-1dp,
+                    .md-whiteframe-z1 {
+                        -webkit-box-shadow: none;
+                        -moz-box-shadow: none;
+                        box-shadow: none;
+                    }
+                </style>
+                <thead>
+
+                    <tr id="tableHeader">
+                        <th>Sr</th>
+                        <!-- <th>Level 4 Acc #</th>
+                        <th>Level 4 Acc Description</th> -->
+                        <th>UC</th>
+                        <th>Account Description</th>
+
+                        <th>Total Budget</th>
+                        <th>Actual Balance</th>
+                        <th>Remaining Balance</th>
+
+                        <th>Debit</th>
+                        <th>Credit</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody ng-init="entryIndex = $index">
+
+
+                    <tr ng-if="childEntry.TransactionDetailStatus == true"
+                        ng-repeat="childEntry in vm.TransactionObj.TransactionDetailsList">
+
+                        <td style="width: 2%;">
+                            {{$index + 1}}
+                        </td>
+
+
+
+                        <td style="width: 5%;">
+                            {{childEntry.FiveLevelSelectedObj.UtilizationCode}}
+                        </td>
+                        <!-- Audit Fee Budget Test -->
+                        <td style="width: 25%;">
+
+                            <!-- <input style="width: 100%;" list="testList" type="" ng-model="SelectedDoctor"
+                                ng-change="LoadSessionData(SelectedDoctor)" />
+                            <datalist style="width: 100%;" id="testList">
+                                <option  style="width: 100%;" data-id="{{ChartOfAccount.ChartOfAccountsID}}" ng-repeat="ChartOfAccount in childEntry.FiveChartOfAccountList"
+                                    value="{{ChartOfAccount.Level3_4Title}}">
+                            </datalist> -->
+
+                            <!-- md-on-open="vm.GetChartOfAccountsAndLevels(null,null,vm.ChartOfAccountLevels.LEVEL_FIVE,$index)" -->
+                            <!-- md-on-open="vm.GetChartOfAccountsAndLevels(null,null,vm.ChartOfAccountLevels.LEVEL_FIVE,$index)" -->
+
+                            <!-- ng-init="vm.GetChartOfAccountsAndLevels(null,null,vm.ChartOfAccountLevels.LEVEL_FIVE,$index)" -->
+                            <md-select ng-disabled="vm.TransactionObj.FinancialYearID == null" ng-required="true"
+                                id="{{$parent.$index+ '-' + $index + '-autocompleteLvLFive'}}"
+                                ng-change="childEntry.ChartOfAccountsID = childEntry.FiveLevelSelectedObj.ChartOfAccountsID;childEntry.ChartOfAccountsParentID = childEntry.FiveLevelSelectedObj.ChartOfAccountsParentID;vm.GetChartOfAccountsBudgetForVoucher($index)"
+                                ng-model-options="{trackBy: '$value.ChartOfAccountsID'}"
+                                ng-model="childEntry.FiveLevelSelectedObj"
+                                md-on-close="childEntry.FiveLevelChartOfAccountsearch = ''"
+                                md-container-class="selectdemoSelectHeader">
+                                <md-select-header class="demo-select-header">
+                                    <input ng-model="childEntry.FiveLevelChartOfAccountsearch" placeholder="Search"
+                                        aria-label="Chart Of Account" ng-keydown="$event.stopPropagation()"
+                                        type="search" class="demo-header-searchbox md-text">
+
+
+                                </md-select-header>
+                                <!-- childEntry.FiveChartOfAccountList -->
+                                <md-optgroup label="ChartOfAccount">
+                                    <md-option ng-value="ChartOfAccount"
+                                        ng-repeat="ChartOfAccount in  vm.FiveChartOfAccountList  | filter:childEntry.FiveLevelChartOfAccountsearch">
+                                        {{ChartOfAccount.Level3_4Title}}
+                                    </md-option>
+                                </md-optgroup>
+                            </md-select>
+                        </td>
+
+
+                        <td style="width: 2%;">
+                            {{childEntry.TotalBudget | number:2}}
+                        </td>
+
+                        <td style="width: 2%;">
+                            {{childEntry.TotalActualBalance | number:2}}
+                        </td>
+
+                        <td style="width: 2%;">
+                            {{childEntry.RemainingBalance | number:2}}
+                        </td>
+
+                        <td style="width: 10%;">
+
+                            <input ng-keydown="vm.AddNewTransactionRow($event)"
+                                id="{{$parent.$index+ '-'  + $index + '-dr'}}" class="inputStyle" type="number"
+                                ng-change="childEntry.CreditAmount = 0;vm.UpdateTotalsOfDebitAndCredit(true,$index)"
+                                ng-model="childEntry.DebitAmount" required />
+                        </td>
+
+                        <td style="width: 10%;">
+                            <input ng-keydown="vm.AddNewTransactionRow($event)" id="{{$index + '-dr'}}"
+                                class="inputStyle" type="number"
+                                ng-change="childEntry.DebitAmount = 0;vm.UpdateTotalsOfDebitAndCredit(true,$index)"
+                                ng-model="childEntry.CreditAmount" required />
+                        </td>
+
+                        <td style="width: 2%;">
+                            <!-- <a ng-click="vm.AddmoreTransections()"
+                                style="cursor: pointer;font-size: 12px;">remove</a> -->
+                            <md-button style="
+                                padding: 0px;
+                                font-size: 12px;
+                                margin: 0px;" ng-if="$index  > 1" ng-click="vm.RemoveTransections($index)"
+                                class="md-raised md-accent p-5">
+                                <span>Remove</span>
+                            </md-button>
+                        </td>
+
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td>TOTAL</td>
+                        <td>
+                            <b>
+                                {{vm.TotalDebit | number:2}}
+                            </b>
+
+                        </td>
+                        <td>
+                            <b>
+                                {{vm.TotalCredit | number:2}}
+                            </b>
+                        </td>
+                        <td>
+
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="7">
+                            <md-button ng-if="$index + 1 == vm.DisplayTransactionDetailsList.length"
+                                ng-click="vm.AddmoreTransections()" class="md-raised md-accent p-5">
+                                <span>Add More</span>
+                            </md-button>
+                        </td>
+                    </tr>
+
+
+                </tbody>
+            </table>
+
+
+
+
+
+
+            <!-- basicForm.$invalid {{basicForm.$invalid}} -->
+
+            <div layout="row" layout-align="end center">
+                <md-button type="submit" ng-click="vm.AddEditOrDeleteTransactions()" class="md-raised md-accent p-5"
+                    aria-label="Submit"
+                    ng-disabled="basicForm.$invalid || submitBtnActive == true || vm.TransactionObj.TransactionDetailsList.length < 2">
+                    <span ng-if="!submitBtnActive">Submit</span>
+                    <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                    </md-progress-circular>
+                </md-button>
+            </div>
+
+        </form>
+
+
+        <!-- <center>
+            <md-progress-linear ng-if="vm.IsLoading" diameter="20" class="accent"></md-progress-linear>
+            <md-button class="accent primary raised" ng-if="vm.TransactionList.length != 0"
+                ng-click="vm.GetTransactions(false, null, vm.VoucherTypeID, vm.CompanyID, vm.SegmentID, null, null)">
+                Load more
+            </md-button>
+
+            <p style="text-align: center;" ng-if="vm.TransactionList.length == 0">
+                data not found
+            </p>
+
+        </center> -->
+    </div>
+</div>
+<!-- <md-button ng-click="vm.Print()">
+    PRINT
+</md-button>
+
+<div id="PrintChequeID">
+    <div style="padding-left: 443px;word-spacing: 10px;font-size: 15px;padding-top: 7px;">
+        <b>{{vm.TransactionObj.VoucherDate | date:'dd mm yyyy'}}</b>
+    </div>
+    <div style="margin-left: 20px;margin-top: 33px;"><b>{{vm.TransactionObj.ChequePayeeTitle}}</b></div>
+    <div style="margin-top: 7px;margin-left: 39px;">
+
+        <div style="float: left;">
+            <b>{{vm.TransactionObj.ChequeAmountInWords}}</b>
+        </div>
+
+        <div style="padding-left: 439px;">
+            <b>{{vm.TransactionObj.ChequeAmount}}/-</b>
+
+        </div>
+    </div>
+
+</div> -->

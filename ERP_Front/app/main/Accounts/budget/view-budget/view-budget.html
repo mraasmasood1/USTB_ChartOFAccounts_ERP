@@ -1,0 +1,232 @@
+<div id="LedgerBalance" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Budget vs Actual</div>
+        </div>
+    </div>
+
+    <div class="content margin-10" flex>
+
+    </div>
+
+
+    <md-input-container style="width: 30%;">
+        <label>Budget Type</label>
+        <md-select ng-model="vm.BudgetTypeID">
+            <md-option ng-value="null">
+                All
+            </md-option>
+            <md-option ng-value="BudgetType.BudgetTypeID" ng-repeat="BudgetType in vm.BudgetTypeLsit">
+                {{BudgetType.BudgetTypeTitle}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+    <md-input-container style="width: 30%;">
+        <label> Financial year</label>
+        <md-select ng-model="vm.FinancialYearID">
+            <md-option ng-value="year.FinancialYearID" ng-repeat="year in vm.FinancialYear">
+                {{year.FinancialYear}}
+            </md-option>
+        </md-select>
+
+    </md-input-container>
+    <!-- <md-input-container >
+        <label>Chart Of Account Level</label>
+        <md-select ng-model="vm.ChartOfAccountsLevelInteger" ng-change="vm.ChartOfAccountList;vm.LevelChanged()">
+            <md-option ng-value="null">
+                All
+            </md-option>
+            <md-option ng-value="ChartOfAccountLevel.ChartOfAccountsLevelInteger" 
+            ng-repeat="ChartOfAccountLevel in vm.ChartOfAccountLevelList">
+                {{ChartOfAccountLevel.ChartOfAccountsLevelTitle}}
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+    <md-input-container style="width: 30%;">
+        <label>Chart Of Account</label>
+        <md-select ng-model="vm.SelectedChartOfAccountsObj" md-on-close="vm.ChartOfAccountsearch = ''"
+            md-container-class="selectdemoSelectHeader">
+            <md-select-header class="demo-select-header">
+                <input ng-model="vm.ChartOfAccountsearch" aria-label="Chart Of Account " type="search"
+                    placeholder="Ex. Cash in Hand" class="demo-header-searchbox md-text">
+            </md-select-header>
+            <md-optgroup label="ChartOfAccount">
+                <md-option ng-value="null">
+                    All
+                </md-option>
+                <md-option ng-value="ChartOfAccount"
+                    ng-repeat="ChartOfAccount in vm.ChartOfAccountList | filter:vm.ChartOfAccountsearch">
+                    {{ChartOfAccount.ChartOfAccountsTitle}}
+                </md-option>
+            </md-optgroup>
+        </md-select>
+    </md-input-container>
+
+   
+
+    <md-button ng-disabled="vm.FinancialYearID == null" class="md-raised md-accent" ng-click="vm.GetChartOfAccountsBudget()">
+        Submit
+    </md-button>
+    <div style="text-align: center" ng-if="vm.BudgetList.length > 0">
+        <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+            ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button>
+        <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+            ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-printer"></md-icon>
+        </md-button>
+
+    </div>
+    <div class="simple-table-container md-whiteframe-4dp">
+        <div class="table-title">
+            Budget
+            <md-button ng-if="vm.IsEdit == false && vm.BudgetList.length > 0" class="md-raised md-accent"
+                ng-click="vm.IsEdit = true">
+                EDIt
+            </md-button>
+
+            <md-button ng-if="vm.IsEdit == true" class="md-raised md-warn" ng-click="vm.IsEdit = false">
+                Cancel
+            </md-button>
+
+            <md-button ng-if="vm.IsEdit == true" class="md-raised md-accent"
+                ng-click="vm.AddEditOrDeleteChartOfAccountsBudget()">
+                Save Changes
+            </md-button>
+        </div>
+
+
+        <table id="PrintDiv" class="simple" ms-responsive-table>
+            <thead>
+                <center>
+                    <tr>
+
+                        <th class="name">Sr #</th>
+                        <th class="name">Account Code</th>
+                        <th class="name">Utilization Code</th>
+                        
+                        <th class="text-left">Account Description</th>
+                        <th class="text-left">Budget Code</th>
+                        <th class="text-left">Budget Description</th>
+                        <th class="text-left">Budget Amount</th>
+                        <th class="text-left">Actual Balance</th>
+                        <th class="text-left">Surplus/(Deficit)</th>
+
+                        <th class="text-left"></th>
+
+                    </tr>
+                </center>
+            </thead>
+
+
+            <tbody>
+                <center>
+                    <tr ng-repeat="obj in vm.BudgetList" ng-init="vm.CalculateSum(obj)">
+                        <td class="name">{{$index + 1}}</td>
+                        <td class="name">{{obj.ChartOfAccountWithParentCode}}</td>
+                        <td class="name">{{obj.UtilizationCode}}</td>
+                        
+                        <td class="text-left">{{obj.ChartOfAccountsTitle}}</td>
+                        <td class="name">
+                            <input style="border: solid 1px ;" ng-if="vm.IsEdit == true" required
+                                placeholder="enter budget code" ng-model="obj.BudgetCode" type="text" />
+                            <span ng-if="vm.IsEdit == false">
+                                {{obj.BudgetCode}}
+                            </span>
+                        </td>
+                        <td class="name">
+                            <span ng-if="vm.IsEdit == false">
+                                {{obj.BudgetDescription}}
+                            </span>
+                            <input style="border: solid 1px ;" ng-if="vm.IsEdit == true"
+                                placeholder="enter budget description" ng-model="obj.BudgetDescription" type="text" />
+                            <span ng-if="obj.BudgetDescription == null">
+                                --
+                            </span>
+                        </td>
+
+                        <td class=" text-left">
+                            <span ng-if="vm.IsEdit == false">
+                                {{obj.Budget  | number:2}}
+                            </span>
+                            <input ng-if="vm.IsEdit == true" required placeholder="enter budget" ng-model="obj.Budget"
+                                type="number" />
+                        </td>
+                        <td class=" text-left">
+
+                            <span ng-if="obj.Actual_Balance >= 0">
+                                {{obj.Actual_Balance  | number:2}}
+                            </span>
+                            <span ng-if="obj.Actual_Balance < 0">
+                                ({{(obj.Actual_Balance * -1)  | number:2}})
+                            </span>
+
+                        </td>
+                        <td class=" text-left">
+                            <span ng-if="(obj.Budget - obj.Actual_Balance) < 0">
+                                ({{(obj.Budget - obj.Actual_Balance) * -1 | number:2}})
+                            </span>
+
+                            <span ng-if="(obj.Budget - obj.Actual_Balance) >= 0">
+                                {{obj.Budget - obj.Actual_Balance | number:2}}
+                            </span>
+
+                        </td>
+
+                        <td class=" text-left">
+                            <div layout-algin="end center">
+                                <md-menu>
+                                    <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                        <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                    </md-button>
+                                    <md-menu-content width="2">
+
+                                        <md-menu-item>
+                                            <md-button ng-click="vm.DeleteChartOfAccountsBudget(obj,$index)">
+                                                delete
+                                            </md-button>
+                                        </md-menu-item>
+
+                                    </md-menu-content>
+                                </md-menu>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="name" > </td>
+                        <td class="name" > </td>
+                        <td class="name" > </td>
+                        <td class="name" > </td>
+                        <td class="name" > </td>
+                        <td class="name" > <b>Total</b></td>
+                        <td class="name" >{{vm.TotalBudget | number:2}}</td>
+                        <td class="name" >{{vm.TotalActual_Balance | number:2}}</td>
+                        <td class="name" >{{vm.TotalBudget - vm.TotalActual_Balance | number:2}}</td>
+                        <td class="name" ></td>
+                    </tr>
+                </center>
+            </tbody>
+        </table>
+        <center>
+            <md-progress-linear ng-if="vm.IsLoading" diameter="20" class="accent"></md-progress-linear>
+            <p style="text-align: center;" ng-if="vm.BudgetList.length == 0">
+                data not found
+            </p>
+
+        </center>
+    </div>
+</div>
+
+
+
+
+
+</div>

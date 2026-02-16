@@ -1,0 +1,375 @@
+<style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+
+    md-input-container:not(.md-input-has-value) input:not(:focus),
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-ampm-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-day-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-hour-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-millisecond-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-minute-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-month-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-second-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-week-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-year-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-text {
+        color: black  !important;
+    }
+</style>
+<md-dialog style="width: 45%;" class="contact-dialog" aria-label="Add New Faculty Member">
+    <div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+        <md-toolbar class="md-accent md-hue-2">
+            <div class="md-toolbar-tools" layout="row" layout-align="space-between center">
+                <span class="title" ng-if="!vm.IsEdit">Add Segment</span>
+                <span class="title" ng-if="vm.IsEdit">Edit Segment</span>
+                <md-button layout-align="end center" class="md-icon-button" ng-click="vm.closeDialog()">
+                    <md-icon md-font-icon="icon-close" aria-label="Close dialog"></md-icon>
+                </md-button>
+            </div>
+
+        </md-toolbar>
+
+        <md-content scrollable>
+            <div class="form-wrapper md-whiteframe-1dp flex">
+
+                <form name="basicForm" class="form" novalidate>
+
+                    <div layout="column" layout="row">
+
+
+
+
+
+
+                        <fieldset>
+
+
+                            
+                            <legend>Segment Information:</legend>
+                            <md-input-container class="zero-height" style="width:100%">
+                                <label>Segment Name</label>
+                                <input ng-model="vm.SegmentObj.SegmentName" type="text" required />
+                            </md-input-container>
+
+
+                            <!-- <div>
+                                <md-input-container class="zero-height" style="width:100%">
+                                    <label>Company</label>
+                                    <md-select ng-model="vm.SegmentObj.CompanyID" required>
+                                        <md-option ng-value="company.BusinessID" ng-repeat="company in vm.Companies">
+                                            {{company.CompanyName}}
+                                        </md-option>
+                                    </md-select>
+                                </md-input-container>
+                            </div> -->
+
+                            <md-input-container  class="zero-height" style="width:48%">
+                                <label>Business</label>
+                                <md-select ng-change="vm.GetCompaniesBySearchQueryAndCode(vm.BusinessID,true)" ng-model="vm.BusinessID">
+                                    <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                                        {{business.BusinessName}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+
+                            <md-input-container class="zero-height" style="width:48%">
+                                <label>Company</label>
+                                <md-select ng-model="vm.SegmentObj.CompanyID" required>
+                                    <md-option ng-value="company.CompanyID" ng-repeat="company in vm.Companies">
+                                        {{company.CompanyName}}
+                                    </md-option>
+                                </md-select>
+                            </md-input-container>
+
+
+
+
+
+
+
+                            <md-input-container class="zero-height" style="width:33%">
+                                <label>Email</label>
+                                <input ng-model="vm.SegmentObj.SegmentEmail" type="email" required />
+                            </md-input-container>
+
+                            <md-input-container class="zero-height" style="width:33%">
+                                <label>Contact Person</label>
+                                <input ng-model="vm.SegmentObj.SegmentContactPerson" type="text" />
+                            </md-input-container>
+
+
+                            <md-input-container class="zero-height" style="width:33%">
+                                <label>Contact Phone</label>
+                                <input ng-model="vm.SegmentObj.SegmentContactPhone" type="number" />
+                            </md-input-container>
+
+                            <md-input-container class="zero-height" style="width:33%">
+                                <label>Fax</label>
+                                <input ng-model="vm.SegmentObj.SegmentFax" type="text" />
+                            </md-input-container>
+
+                            <md-input-container class="zero-height" style="width:33%">
+                                <label>NTN</label>
+                                <input ng-model="vm.SegmentObj.SegmentNTN" type="text" />
+                            </md-input-container>
+
+                            <md-input-container class="zero-height" style="width:33%">
+                                <label>CNIC</label>
+                                <input ng-model="vm.SegmentObj.SegmentCNIC" type="text" />
+                            </md-input-container>
+                        </fieldset>
+
+
+                        <fieldset>
+                            <legend>Contacts:</legend>
+
+                            <div>
+                                <div ng-repeat="contact in vm.SegmentObj.SegmentContactsList">
+                                    <md-input-container class="zero-height" style="width:70%">
+                                        <label># {{$index + 1}}</label>
+                                        <input placeholder="contact number" ng-model="contact.SegmentContactPhone"
+                                            type="number" />
+                                    </md-input-container>
+
+                                    <md-button ng-if="$index > 0" ng-click="vm.AddOrRemoveContact(false,$index)"
+                                        class="md-primery md-raised">
+                                        remove
+                                    </md-button>
+
+                                </div>
+                            </div>
+                            <md-button ng-click="vm.AddOrRemoveContact(true,$index)" class="md-primery md-raised">
+                                add
+                            </md-button>
+
+                        </fieldset>
+
+
+                        <fieldset>
+                            <legend>Addresses:</legend>
+
+                            <div>
+                                <div ng-repeat="address in vm.SegmentObj.SegmentAddressesList">
+
+
+
+                                    <div layout="column" layout-gt-xs="row" flex>
+
+                                        <md-input-container flex="100" flex-gt-md="100" flex-gt-xs="100">
+                                            <label>Country</label>
+                                            <md-select md-on-open="vm.GetCountriesData()" name="presentaddresscountry"
+                                                ng-model="address.SegmentCountryID" required>
+                                                <md-option ng-repeat="country in vm.countriesData"
+                                                    ng-click="vm.addCountry(country)" ng-value="country.CountryID">
+                                                    {{country.CountryTitle}}
+                                                </md-option>
+                                            </md-select>
+
+                                            <div ng-messages="admissionqueryform.presentaddresscountry.$error" multiple
+                                                md-auto-hide="false" role="alert">
+                                                <div ng-message="required">
+                                                    <span>Country required.</span>
+                                                </div>
+                                            </div>
+                                        </md-input-container>
+
+                                        <!-- <md-input-container flex="100" flex-gt-md="100" flex-gt-xs="100"
+                                                ng-if="(vm.Action == vm.Actions.EDIT || vm.Action == vm.Actions.DETAILS || vm.Action == vm.Actions.STUDENT_TO_DETAILS || vm.Action == vm.Actions.OLD_ADMISSION || vm.Action == vm.Actions.PREE_TO_REGULAR_FORM) &&  vm.IsEditPresentAddress == false">
+                                                <label>Country</label>
+                                                <input type="text" disabled ng-model="vm.studentQuery.PresentCountryTitle" />
+                                            </md-input-container>
+                     -->
+                                        <md-input-container flex="100">
+                                            <label>Select States</label>
+                                            <!-- disabled -->
+                                            <md-select name="presentaddressstate"
+                                                ng-change="vm.GetCitiesByStateID(address.SegmentStateID)"
+                                                ng-model="address.SegmentStateID" required>
+                                                <md-option ng-repeat="state in vm.stateList" ng-value="state.StateID">
+                                                    {{state.StateTitle}}
+                                                </md-option>
+                                            </md-select>
+                                            <div ng-messages="admissionqueryform.presentaddressstate.$error" multiple
+                                                md-auto-hide="false" role="alert">
+                                                <div ng-message="required">
+                                                    <span>State required.</span>
+                                                </div>
+                                            </div>
+                                        </md-input-container>
+
+                                        <!-- <md-input-container flex="100" flex-gt-md="100" flex-gt-xs="100"
+                                                ng-if="(vm.Action == vm.Actions.EDIT || vm.Action == vm.Actions.DETAILS || vm.Action == vm.Actions.STUDENT_TO_DETAILS || vm.Action == vm.Actions.OLD_ADMISSION || vm.Action == vm.Actions.PREE_TO_REGULAR_FORM) &&  vm.IsEditPresentAddress == false">
+                                                <label>Select States</label>
+                                                <input type="text" disabled ng-model="vm.studentQuery.PresentStateTitle" />
+                                            </md-input-container> -->
+                                    </div>
+
+
+                                    <div layout="column" layout-gt-xs="row" flex ng-init="vm.GetCitiesByStateID(address.SegmentStateID)">
+
+                                        <md-input-container flex="100" flex-gt-md="100" flex-gt-xs="100">
+                                            <label>City</label>
+                                            <md-select name="presentaddressCity" type="number"
+                                                ng-model="address.SegmentCityID" cast-to-integer="true" required>
+                                                <md-option ng-repeat="city in  vm.cityList" ng-value="city.CityID">
+                                                    {{city.CityTitle}}
+                                                </md-option>
+
+                                                <div ng-messages="admissionqueryform.presentaddressCity.$error"
+                                                    role="alert">
+                                                    <div ng-message="required">
+                                                        <span>City required.</span>
+                                                    </div>
+                                                </div>
+
+                                            </md-select>
+
+                                        </md-input-container>
+
+                                        <!-- <md-input-container flex="100" flex-gt-md="100" flex-gt-xs="100"
+                                                ng-if="(vm.Action == vm.Actions.EDIT || vm.Action == vm.Actions.DETAILS || vm.Action == vm.Actions.STUDENT_TO_DETAILS || vm.Action == vm.Actions.OLD_ADMISSION || vm.Action == vm.Actions.PREE_TO_REGULAR_FORM) &&  vm.IsEditPresentAddress == false">
+                                                <label>City</label>
+                                                <input type="text" disabled ng-model="vm.studentQuery.PresentCityTitle" />
+                                            </md-input-container> -->
+
+                                        <md-input-container style="margin-top:0px" flex="100" flex-gt-md="100"
+                                            flex-gt-xs="100">
+                                            
+                                            <md-autocomplete ng-init="vm.SearchAreasbyCityIDAndQuery(address.SegmentCityID,address.AreaTitle,true,$index);vm.SetPresentSelectedOBJ(address,$index)" style="color: black;" required name="gid"
+                                                md-no-cache="true" md-input-name="presentaddressArea"
+                                                md-input-minlength="2"
+                                                md-selected-item="address.AddressAreaSelectedObj"
+                                                md-search-text="address.AddressAreaSearchText"
+                                                md-selected-item-change="vm.SetPresentSelectedOBJ(address,$index)" 
+                                                md-items="item in vm.SearchAreasbyCityIDAndQuery(address.SegmentCityID,address.AddressAreaSearchText,false,$index)"
+                                                md-item-text="address.AddressAreaSearchText" md-require-match
+                                                md-floating-label="Area">
+                                                <md-item-template>
+                                                    <span
+                                                        md-highlight-text="address.AddressAreaSelectedObj.AreaTitle">{{item.AreaTitle}}</span>
+                                                </md-item-template>
+
+                                                <div ng-messages="admissionqueryform.presentaddressArea.$error"
+                                                    ng-if="admissionqueryform.presentaddressArea.$touched">
+                                                    <div ng-message="required">You <b>must</b> have an area.</div>
+                                                    <div ng-message="md-require-match">Please select an existing area or
+                                                        add new area.</div>
+                                                </div>
+                                                <md-button ng-click="vm.AddNewArea(address.SegmentCityID,$event)"
+                                                    class="md-icon-button">
+                                                    <md-icon md-font-icon="icon-plus"></md-icon>
+                                                </md-button>
+
+                                            </md-autocomplete>
+
+
+                                        </md-input-container>
+
+                                        <!-- <md-input-container
+                                                ng-if="(vm.Action == vm.Actions.EDIT || vm.Action == vm.Actions.DETAILS || vm.Action == vm.Actions.STUDENT_TO_DETAILS || vm.Action == vm.Actions.OLD_ADMISSION || vm.Action == vm.Actions.PREE_TO_REGULAR_FORM) &&  vm.IsEditPresentAddress == false"
+                                                flex="100" flex-gt-md="100" flex-gt-xs="100">
+                                                <label>Area</label>
+                                                <input type="text" disabled ng-model="vm.studentQuery.PresentAreaTitle" />
+                                            </md-input-container> -->
+                                    </div>
+
+
+                                    <!-- <div layout="column" layout-gt-xs="row">
+                                            <md-input-container style="margin:0px" flex="100" flex-gt-md="100" flex-gt-xs="100">
+                                                <label>Address</label>
+                                                <input type="text" ng-model="vm.studentQuery.PresentStreetAddress" />
+                                            </md-input-container>
+                                        </div> -->
+
+
+                                    <!-- <div
+                                            ng-if="vm.Action == vm.Actions.EDIT || vm.Action == vm.Actions.OLD_ADMISSION || vm.Action == vm.Actions.PREE_TO_REGULAR_FORM">
+                                            <md-button ng-if="vm.IsEditPresentAddress == false" ng-click="vm.IsEditPresentAddress = true"
+                                                class="md-button-icon">
+                                                Edit
+                                            </md-button>
+                    
+                                            <md-button ng-if="vm.IsEditPresentAddress == true" ng-click="vm.IsEditPresentAddress = false"
+                                                class="md-button-icon">
+                                                Reset
+                                            </md-button>
+                                        </div> -->
+
+
+                                    <!-- <md-input-container  style="width:24%">
+                                        <label>CountryTitle</label>
+                                        <input placeholder="Address" ng-model="address.CountryTitle"
+                                            type="number" />
+                                    </md-input-container>
+
+                                    <md-input-container  style="width:24%">
+                                        <label>StateTitle</label>
+                                        <input placeholder="Address" ng-model="address.StateTitle"
+                                            type="number" />
+                                    </md-input-container>
+
+                                    <md-input-container  style="width:24%">
+                                        <label>CityTitle</label>
+                                        <input placeholder="Address" ng-model="address.CityTitle"
+                                            type="number" />
+                                    </md-input-container>
+
+                                    <md-input-container  style="width:24%">
+                                        <label>AreaTitle</label>
+                                        <input placeholder="Address" ng-model="address.AreaTitle"
+                                            type="number" />
+                                    </md-input-container> -->
+
+
+
+                                    <md-button ng-if="$index > 0" ng-click="vm.AddOrRemoveAddress(false,$index)"
+                                        class="md-primery md-raised">
+                                        remove
+                                    </md-button>
+
+                                </div>
+                            </div>
+                            <md-button ng-click="vm.AddOrRemoveAddress(true,null)" class="md-primery md-raised">
+                                add
+                            </md-button>
+
+                        </fieldset>
+
+
+
+
+
+
+
+
+
+                    </div>
+
+
+
+                    <div layout="row" layout-align="end center">
+                        <md-button type="submit" ng-click="vm.AddEditOrDeleteSegments()" class="md-raised md-accent p-5"
+                            aria-label="Submit" ng-disabled="basicForm.$invalid || submitBtnActive == true ">
+                            <!-- ng-disabled="basicForm.$invalid || submitBtnActive == true || vm.ProgrammeFeeObj.FileList.length == 0"> -->
+
+                            <span ng-if="!submitBtnActive">Submit</span>
+                            <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                            </md-progress-circular>
+
+                        </md-button>
+                    </div>
+
+                </form>
+
+            </div>
+        </md-content>
+
+    </div>
+    </div>
+</md-dialog>

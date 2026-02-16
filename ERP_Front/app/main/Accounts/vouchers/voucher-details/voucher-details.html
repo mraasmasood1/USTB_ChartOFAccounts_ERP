@@ -1,0 +1,667 @@
+<style>
+    #PrintID {
+        margin: auto;
+        width: 60%;
+    }
+
+    md-dialog.md-transition-in {
+        width: 85% !important;
+    }
+
+    body {
+        margin: 0px;
+        padding: 0px;
+        margin-top: 50px;
+        margin-left: 33px;
+        font-size: 13px;
+    }
+</style>
+
+<md-content scrollable>
+    <p style="text-align: center;">
+        <md-button class="md-accent md-raised md-primary" ng-click="vm.print()">
+            PREVIEW & PRINT
+        </md-button>
+    </p>
+    <div id="PrintID" class="form-wrapper md-whiteframe-1dp flex">
+        <style>
+            #detailTbl,
+            #detailTbl th,
+            #detailTbl td {
+                border: 0px solid black;
+            }
+
+            @media print {
+                .VoucherTypeHeading {
+                    background-color: #1a4567 !important;
+                    -webkit-print-color-adjust: exact;
+                }
+
+                #Note {
+                    display: none;
+                }
+            }
+
+            @media print {
+                .VoucherTypeHeading {
+                    color: white !important;
+                }
+
+            }
+        </style>
+
+        <div id="Note">
+
+        </div>
+        <div style="margin:auto;width: 90%">
+            <div style="float: left;width: 10%;">
+                <img style="width:90px;" src="assets/logo/favicon3.png" />
+            </div>
+            <div style="float: left;width: 90%;text-align: center;">
+                <h3 style="margin: 0px !important;">
+
+                    {{vm.TransactionObj.DetailsObj.TransactionDetailsList[0].SegmentName}}
+                </h3>
+                <h3 style="margin: 0px !important;">
+                    University of Science & Technology Bannu
+                </h3>
+                <h3 style="text-align: center;margin: 0px;">
+                    <b> FY: {{vm.TransactionObj.DetailsObj.TransactionDetailsList[0].FinancialYearStartDate |date :
+                        'yyyy'}} -
+                        {{vm.TransactionObj.DetailsObj.TransactionDetailsList[0].FinancialYearEndDate |date : 'yyyy'}}
+                    </b>
+                </h3>
+
+                <h3 class="VoucherTypeHeading"
+                    style="text-align: center;margin-left: 28%;width: 50%;background-color: black;color: white;margin-top:0px">
+                    {{vm.TransactionObj.VoucherTypeTitle}}
+                </h3>
+
+                <!-- <h3 style="text-align: center;margin-top: 0px">
+                    Tr No: {{vm.TransactionObj.TransactionNumber}}
+                </h3> -->
+
+            </div>
+        </div>
+
+        <div style="clear: both;"></div>
+
+        <!-- <div>
+           
+            <div style="float: left;width: 80%;text-align: right;">
+                <p>
+                    <b>VOUCHER NO</b>: {{vm.TransactionObj.VoucherNumber}} <br>
+                    <b>VOUCHER DATE</b>: {{vm.TransactionObj.VoucherDate |date}}<br>
+                    <b>TRN NO</b>: {{vm.TransactionObj.TransactionNumber}}
+                </p>
+
+            </div>
+        </div> -->
+
+        <div>
+
+            <div style="float: left;width: 50%;text-align: left;">
+                <p style="margin: 0px;">
+                    Voucher # : {{vm.TransactionObj.DetailsObj.TransactionDetailsList[0].VoucherNumber}}
+                </p>
+
+
+                <!-- <p style="margin: 0px;">
+                    Entry On : {{vm.TransactionObj.DetailsObj.TransactionDetailsList[0].TransactionDetailAddedDateTime
+                    |date :'dd-MMM-yyyy'}}
+                </p> -->
+
+            </div>
+
+            <div style="float: right;width: 50%;text-align: left;">
+                <!-- VoucherTypeID == 2 bank payment voucher -->
+                <!-- <p style="margin: 0px;" ng-if="vm.TransactionObj.VoucherTypeID == 2">
+                    <b>
+                        Bank A/C No:</b> {{vm.SelectedBankAccount}}
+                </p> -->
+
+
+                <p style="margin: 0px;" ng-if="vm.TransactionObj.VoucherTypeID == 2">
+
+                <div ng-if="vm.SelectedBankAccount != null" style="float: left;">
+
+                    <!-- <b> -->
+                    Bank A/C No:
+                    <!-- </b> -->
+                </div>
+                <div style="float: left;width: 65%;margin-left: 10px;word-break: break-all;">
+                    {{vm.SelectedBankAccount}}
+                </div>
+
+
+                </p>
+
+
+            </div>
+            <div style="clear:both;">
+
+            </div>
+
+            <div style="float: left;width: 50%;text-align: left;">
+                <p style="margin: 0px;">
+                    Voucher Date : {{vm.TransactionObj.DetailsObj.TransactionDetailsList[0].VoucherDate |date
+                    :'dd-MMM-yyyy'}}
+                </p>
+
+            </div>
+            <div style="float: right;width: 50%;text-align: left;">
+                <!-- <p style="margin: 0px;">
+                    <b>Cheque No:</b> {{vm.TransactionObj.ChequeNumber}}
+                </p> -->
+
+                <p style="margin: 0px;">
+
+                    <!-- cheque details showing Only in Bank payment voucher  -->
+                <div ng-if="vm.TransactionObj.VoucherTypeID == 2" style="float: left;">
+                    Cheque No:
+                </div>
+                <div ng-if="vm.TransactionObj.VoucherTypeID == 2"
+                    ng-if="vm.TransactionObj.ChequeNumber != null && vm.TransactionObj.ChequeNumber != 0"
+                    style="float: left;border-bottom: solid 1px black;width: 70%;margin-left: 10px">
+                    {{vm.TransactionObj.ChequeNumber}}
+                </div>
+
+                <div ng-if="(vm.TransactionObj.ChequeNumber == null || vm.TransactionObj.ChequeNumber == 0) && vm.TransactionObj.VoucherTypeID == 2"
+                    style="float: left;border-bottom: solid 1px black;width: 70%;margin-left: 10px">
+                    &nbsp;
+                </div>
+
+                <div ng-if="vm.TransactionObj.VoucherTypeID == 2" style="float: left;">
+                    Cheque Date:
+                </div>
+
+                <div ng-if="(vm.TransactionObj.ChequeNumber == null || vm.TransactionObj.ChequeNumber == 0) && vm.TransactionObj.VoucherTypeID == 2"
+                    style="float: left;border-bottom: solid 1px black;width: 70%;margin-left: 1px">
+                    &nbsp;
+                </div>
+                </p>
+
+            </div>
+            <div style="clear:both;">
+
+            </div>
+
+
+
+
+        </div>
+
+        <div style="margin-bottom: 8px;">
+            <div style="float: left;width: 100%;padding-bottom: 10px;">
+                <p ng-if="vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3">
+                    <b>
+                        <!-- Remarks ________________________________________________________________________________ -->
+                        <div ng-if="vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3"
+                            style="float: left;">
+                            <!-- <span ng-if="vm.TransactionObj.VoucherTypeID == 1"> Remarks </span>  -->
+                            <span ng-if="vm.TransactionObj.VoucherTypeID == 2"> Debitable Head </span>
+                            <span ng-if="vm.TransactionObj.VoucherTypeID == 3"> Creditable Head </span>
+
+                        </div>
+                        <div ng-if="vm.TransactionObj.DebitCreditRemarks != null && (vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3)"
+                            style="float: left;border-bottom: solid 1px black;width: 80%;margin-left: 10px;">
+                            {{vm.TransactionObj.DebitCreditRemarks}}
+                        </div>
+                        <div ng-if="vm.TransactionObj.DebitCreditRemarks == null && (vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3)"
+                            style="float: left;border-bottom: solid 1px black;width: 80%;margin-left: 10px;margin-top:15px">
+
+                        </div>
+                    </b>
+                </p>
+                <br>
+                <p>
+                    <b>
+                        <!-- Remarks ________________________________________________________________________________ -->
+                        <div style="float: left;">
+                            <span ng-if="vm.TransactionObj.VoucherTypeID == 1"> Remarks </span>
+                            <span ng-if="vm.TransactionObj.VoucherTypeID == 2"> Paid To </span>
+                            <span ng-if="vm.TransactionObj.VoucherTypeID == 3"> Received From </span>
+                        </div>
+                        <div style="float: left;border-bottom: solid 1px black;width: 80%;margin-left: 10px">
+                            {{vm.TransactionObj.TransactionNarration}}
+                        </div>
+                    </b>
+                </p>
+            </div>
+
+        </div>
+
+
+
+
+        <table class="table" cellspacing="0" cellpadding="0" id="PrintDiv" style="width: 100%;margin-top: 10px;">
+            <style>
+                th,
+                td {
+                    /* border: 1px solid #e7ecf1; */
+                    color: black;
+                    /* text-align: center !important; */
+                    padding: 5px;
+                }
+
+
+                table,
+                th,
+                td {
+                    border: 1px solid black;
+
+                    /* border-left: 1px solid black;
+                        border-bottom: 1px solid black; */
+                }
+
+                th {
+                    font-size: 12px;
+
+                }
+
+
+
+                .inputStyle {
+                    width: 100%;
+                    /* text-align: center; */
+                }
+
+                .md-whiteframe-1dp,
+                .md-whiteframe-z1 {
+                    -webkit-box-shadow: none;
+                    -moz-box-shadow: none;
+                    box-shadow: none;
+                }
+
+                /* .footer {
+                        position: absolute;
+                        left: 0;
+                        bottom: 0;
+
+                        background-color: red;
+                        color: black;
+                        text-align: center;
+                    } */
+
+                @media print {
+                    .table {
+                        height: auto;
+                    }
+
+                }
+
+                /*min-height:80mm;*/
+
+
+                .noBorder {
+                    border-bottom: none !important;
+                    border-top: none !important;
+                }
+            </style>
+            <thead>
+
+                <tr id="tableHeader">
+                    <th style="text-align: center;">Code</th>
+                    <th style="width: 60%;text-align: left i !important;">PARTICULARS</th>
+                    <!-- <th>Cost Center</th> -->
+                    <th style="text-align: center;">Debit</th>
+                    <th style="text-align: center;">Credit</th>
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr ng-repeat="item in vm.TransactionObj.DetailsObj.TransactionDetailsList">
+
+
+                    <td style="text-align: center;">
+                        <span>
+                            <!-- {{item.level5_AccNo}} -->
+                            {{item.level5UC}}
+
+                        </span>
+                    </td>
+
+
+                    <td ng-init="vm.SelectBankAccount(item)" style="text-align: left i !important;">
+                        <!-- <td style="text-align: left i !important;"> -->
+                        <span style="margin-left: 20px;" ng-if="item.CreditAmount != 0">
+                            <!-- <span
+                                ng-if=" item.IsSelectedBank == true && (vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3)">
+                                To </span> -->
+                            To {{item.level4}} - {{item.level5}}
+                        </span>
+
+                        <span ng-if="item.DebitAmount != 0">
+                            <!-- <span
+                                ng-if=" item.IsSelectedBank == true && (vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 3)">
+                                To </span> -->
+
+                            {{item.level4}} - {{item.level5}}
+                        </span>
+
+                    </td>
+
+                    <!-- <td>
+
+                    </td> -->
+                    <td style="text-align: center;">
+
+
+                        <span ng-if="item.DebitAmount != 0">
+                            {{item.DebitAmount | number : 2}}
+                        </span>
+                    </td>
+
+                    <td style="text-align: center;">
+
+                        <span ng-if="item.CreditAmount != 0">
+                            {{item.CreditAmount | number : 2}}
+                        </span>
+                    </td>
+
+
+                </tr>
+
+
+
+
+                <tr>
+                    <td colspan="2">
+                        <!-- Total Rs. -->
+                        <b>
+                            Rupees: {{vm.inWords(vm.TotalDr)}}
+                        </b>
+
+                    </td>
+
+                    <td style="text-align: center;">
+                        <b>
+                            {{vm.TotalDr | number : 2}}
+                        </b>
+                    </td>
+
+                    <td style="text-align: center;">
+                        <b>
+                            {{vm.TotalCr | number : 2}}
+                        </b>
+                    </td>
+
+                </tr>
+
+                <!-- <tr>
+                    <td colspan="5">
+                        <b>
+                            Remarks: {{vm.TransactionObj.TransactionNarration}}
+                        </b>
+                    </td>
+                </tr> -->
+
+                <tr>
+                    <td style="padding: 10px;" colspan="4">
+                        <div style="float: left;width: 32%;text-align: center;border-top: solid 2px;margin-top: 40px;">
+                            Prepared By
+                            <!-- Account Assistant -->
+                        </div>
+
+                        <div
+                            style="float: left;width: 32%;text-align: center;border-top: solid 2px;margin-top: 40px;margin-left: 10px;margin-right: 10px">
+                            Accountant (Finance)
+                        </div>
+
+                        <div style="float: left;width: 32%;text-align: center;border-top: solid 2px;margin-top: 40px">
+                            Assistant Treasure
+                            <!-- A/C Superintendent -->
+                        </div>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 10px;" colspan="4">
+                        <div>
+                            <div
+                                style="float: left;width: {{vm.TransactionObj.VoucherTypeID != 4? '24%':'32%'}};text-align: center;border-top: solid 2px;margin-top: 40px;">
+                                Audit Officer
+                            </div>
+
+                            <div
+                                style="float: left;width: {{vm.TransactionObj.VoucherTypeID != 4? '24%':'32%'}};text-align: center;border-top: solid 2px;margin-top: 40px;margin-left: 10px;margin-right: 10px">
+                                Additional Treasurer
+                                <!-- Assistant Treasurer -->
+                            </div>
+
+                            <div
+                                style="float: left;width: {{vm.TransactionObj.VoucherTypeID != 4? '24%':'32%'}};text-align: center;border-top: solid 2px;margin-top: 40px">
+                                Treasurer
+                            </div>
+                            <!-- vm.TransactionObj.VoucherTypeID == 4  is credit voucher -->
+                            <div ng-if="vm.TransactionObj.VoucherTypeID != 4"
+                                style="float: right;width: 24%;text-align: center;border-top: solid 2px;margin-top: 40px">
+                                Vice Chancellor
+                            </div>
+                        </div>
+                        <div style="padding-top: 70px;">
+                            <p>
+                                <b>
+                                    <!-- Remarks ________________________________________________________________________________ -->
+                                    <div style="float: left;">
+                                        Remarks
+                                    </div>
+                                    <div
+                                        style="float: left;border-bottom: solid 2px black;width: 80%;margin-left: 10px;color: white;">
+                                        &nbsp;
+                                    </div>
+                                </b>
+                            </p>
+                        </div>
+
+                    </td>
+                </tr>
+
+                <tr>
+                    <td style="padding: 10px;" colspan="4">
+                        <!-- <div style="float: left;width: 90%;border-top: solid 2px;margin-top: 40px;">
+                            Remarks
+                        </div> -->
+
+
+                    </td>
+                </tr>
+
+                <!-- Payment voucher OR Journal Voucher -->
+                <tr ng-if="vm.TransactionObj.VoucherTypeID == 2 || vm.TransactionObj.VoucherTypeID == 1">
+                    <td style="padding: 10px;" colspan="4">
+
+                        <div>
+                            <div style="float: left;width: 25%;text-align: left;">
+                                <p>
+                                    <b>
+                                        Rs. </b>
+                                    <span ng-if="vm.SelectedBankAmount != null" style="border-bottom: solid 2px;">
+                                        {{vm.SelectedBankAmount}}/- </span>
+                                    <span ng-if="vm.SelectedBankAmount == null">
+                                        _______________ </span>
+
+                                </p>
+
+                            </div>
+
+                            <div style="float: left;width: 75%;text-align: left;">
+                                <p>
+                                <div style="width: 30%;float: left">
+                                    <b>Rupees(in words) : </b>
+                                </div>
+                                <div style="border-bottom: solid 2px;width: 68%;float: left;"
+                                    ng-if="vm.SelectedBankAmount != null">
+                                    {{vm.inWords(vm.SelectedBankAmount)}}
+                                </div>
+                                </p>
+                            </div>
+                        </div>
+                        <div style="clear: both;"></div>
+                        <div>
+                            <div style="float: left;width: 50%;text-align: left;">
+                                <p>
+                                    <b>
+                                        Cheque No. _______________________________
+                                    </b>
+                                </p>
+
+                            </div>
+
+                            <div style="float: left;width: 50%;text-align: left;">
+                                <p>
+                                    <b>Dated _______________________________</b>
+
+                                </p>
+                            </div>
+                        </div>
+
+                        <div style="clear: both;"></div>
+                        <div style="width: 100%;margin-top: 10px;">
+
+                            <span>
+                                <p style="border-bottom: solid 2px black;margin-left: 5px;"></p>
+                            </span>
+                        </div>
+
+                        <div style="width: 100%;text-align: right;">
+                            <p>
+                                <b>Received Payment</b> __________________________
+                            </p>
+                            <!-- <p ng-if="vm.TransactionObj.VoucherTypeID == 2">
+                                <!-- vm.TransactionObj.VoucherTypeID == 2 Bnak payment voucher --
+                                <b>Received Payment</b> {{vm.inWords(vm.SelectedBankAmount)}}
+                            </p>
+
+                            <p ng-if="vm.TransactionObj.VoucherTypeID != 2">
+                                <!-- vm.TransactionObj.VoucherTypeID == 2 Bnak payment voucher --
+                                <b>Received Payment</b> {{vm.inWords(vm.TotalDr)}}
+                            </p> -->
+                        </div>
+
+                    </td>
+                </tr>
+
+                <!-- <tr>
+                    <td style="padding: 10px;" colspan="4">
+
+                        <div>
+                            <div style="float: left;width: 50%;text-align: left;">
+                                <p>
+                                    <b>
+                                        Cheque No. ____________________
+                                    </b>
+                                </p>
+
+                            </div>
+
+                            <div style="float: left;width: 50%;text-align: right;">
+                                <p>
+                                    <b>Dated ____________________</b>
+
+                                </p>
+                            </div>
+                        </div>
+
+
+                        <div style="width: 100%;">
+
+                            <span>
+                                <p style="border-bottom: solid 1px black;margin-left: 5px;"></p>
+                            </span>
+                        </div>
+                        <div style="clear: both;"></div>
+                        <div style="width: 100%;text-align: right;">
+                            <p>
+                                ________________________________________________________________________________
+                            </p>
+                        </div>
+
+                    </td>
+                </tr> -->
+            </tbody>
+        </table>
+
+
+
+
+
+
+    </div>
+    <div ng-if="vm.TransactionObj.ChequeNumber != null" class="form-wrapper md-whiteframe-1dp flex" id="ChequeDetails">
+        <div style="width: 100%;border: dashed 2px black;margin-top: 10px;font-weight: bold;padding-left: 10px;">
+            <p> Date : {{vm.TransactionObj.VoucherDate |date :'dd-MM-yyyy'}}</p>
+            <p> Cheque # : {{vm.TransactionObj.ChequeNumber}}</p>
+            <p> Payee : {{vm.TransactionObj.ChequePayeeTitle}}</p>
+            <p> Rupees : {{vm.TransactionObj.ChequeAmount |number}}/-</p>
+            <p> Amount in words : {{vm.TransactionObj.ChequeAmountInWords}} rupees only.</p>
+
+        </div>
+
+
+        <md-button  class="md-accent md-raised" ng-click="vm.PrintCheque()">
+            PRINT Cheque
+        </md-button>
+
+        <div  ng-hide="true" id="PrintChequeID">
+            <style>
+                body {
+                    margin: 0px;
+                    padding: 0px;
+                    margin-top: 50px;
+                    margin-left: 33px;
+                    font-size: 13px;
+                }
+
+
+                @media print {
+                    #ChequeNote {
+                        display: none;
+                    }
+                }
+            </style>
+
+            <div id="ChequeNote">
+
+            </div>
+
+            <div style="padding-left: 437px;word-spacing: 10px;font-size: 15px;padding-top: 7px;"><b
+                    id="dateID">{{vm.NewDate}}</b>
+            </div>
+            <div style="margin-left: 20px;margin-top: 33px;"><b>{{vm.TransactionObj.ChequePayeeTitle}}</b></div>
+            <div style="margin-top: 7px;margin-left: 39px;">
+
+                <div style="float: left;">
+                    <b id="InWords"></b>
+                </div>
+
+                <div style="padding-left: 439px;">
+                    <b>{{vm.TransactionObj.ChequeAmount |number}} /-</b>
+
+                    <!-- ok  style="border: solid 1px;"-->
+                </div>
+            </div>
+
+
+            <!-- <div style="padding-left: 443px;word-spacing: 10px;font-size: 15px;padding-top: 7px;">
+                <b id="InWords"></b>
+            </div>
+            <div style="margin-left: 20px;margin-top: 33px;"><b>{{vm.TransactionObj.ChequePayeeTitle}}</b></div>
+            <div style="margin-top: 7px;margin-left: 39px;">
+
+                <div style="float: left;">
+                    <b>{{vm.output}}</b>
+                </div>
+
+                <div style="padding-left: 439px;">
+                    <b>{{vm.TransactionObj.ChequeAmount}}/-</b>
+
+        </div>
+    </div> -->
+
+
+
+
+        </div>
+    </div>
+</md-content>

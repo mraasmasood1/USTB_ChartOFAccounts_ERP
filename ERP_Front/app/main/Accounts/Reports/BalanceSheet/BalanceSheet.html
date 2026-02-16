@@ -1,0 +1,247 @@
+<div id="TrialBalance" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <!-- <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px"></div>
+        </div>
+    </div> -->
+    <!-- / HEADER -->
+
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row"
+        style="height: 85px !important;min-height: 85px !important;max-height: 85px !important;">
+
+        <div flex="100">
+            <!-- okokok -->
+            <form ng-submit="vm.GetTrialBalanceReport(true,null,null)">
+                Search
+                <md-icon ng-click="vm.GetBalanceSheetAndIncomeExpenditureReport(null,null)" md-menu-align-target
+                    md-font-icon="icon-magnify" class="icon s24"></md-icon>
+
+                <input type="text" class="yawar_input" ng-model="vm.searchquery">
+                <input type="submit" style="display: none">
+
+            </form>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+
+
+
+    <!-- <md-container>
+        <label>From</label>
+        <md-datepicker ng-model="vm.StartDate"></md-datepicker>
+    </md-container>
+
+    <md-container>
+        <label>To</label>
+        <md-datepicker ng-model="vm.EndDate"></md-datepicker>
+    </md-container> -->
+
+    <!-- <md-input-container style="width:10%">
+        <label>Page Size</label>
+        <md-select ng-model="vm.Pagesize" >
+            <md-option ng-value="50" >
+                50
+            </md-option>
+            <md-option ng-value="100" >
+                100
+            </md-option>
+            <md-option ng-value="150" >
+                150
+            </md-option>
+            <md-option ng-value="200" >
+                200
+            </md-option>
+            <md-option ng-value="300" >
+                300
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+
+    <!-- <md-input-container  class="zero-height" style="width:33%">
+        <label>Business</label>
+        <md-select ng-disabled="vm.IsEdit == true"
+            ng-change="vm.GetBalanceSheetAndIncomeExpenditureReport(vm.ID,vm.SelectedFinIDList)"
+            ng-model="vm.TransactionObj.BusinessID">
+            <md-option ng-value="business.BusinessID" ng-repeat="business in vm.Business">
+                {{business.BusinessName}}
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+    <!-- <md-input-container  style="width:33%">
+        <label>Company</label>
+        <md-select ng-disabled="vm.IsEdit == true" required name="Company"
+            ng-change="vm.GetBalanceSheetAndIncomeExpenditureReport(vm.ID,vm.SelectedFinIDList)" ng-model="vm.CompanyID">
+            <md-option ng-value="Company.CompanyID" ng-repeat="Company in vm.Companies">
+                {{Company.CompanyName}}
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+
+
+    <md-input-container  style="width:33%">
+        <label>Financial Year</label>
+        <md-select multiple ng-disabled="vm.IsEdit == true" required name="financialYear"
+            ng-model="vm.SelectedFinIDList">
+            <md-option ng-value="finance" ng-repeat="finance in vm.FinanCialYear">
+                {{finance.FinancialYearStartDate |date}} - {{finance.FinancialYearEndDate |date}}
+            </md-option>
+        </md-select>
+    </md-input-container>
+
+
+    <!-- ng-disabled="vm.SelectedFinIDList == null || vm.SelectedFinIDList == '' || vm.SelectedFinIDList.length == 0" -->
+        
+    <md-button class="md-raised md-accent"
+        ng-click="vm.GetBalanceSheetAndIncomeExpenditureReport(vm.ID,vm.SelectedFinIDList)">
+        Submit
+    </md-button>
+    <!-- <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+        ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+        <md-icon md-font-icon="icon-file-excel"></md-icon>
+    </md-button> -->
+
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <!-- <div class="table-title">
+            Trial Balance
+        </div> -->
+
+        <div style="text-align: center" ng-if="vm.ResList.length > 0 && vm.IsLoading == false">
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-file-excel"></md-icon>
+            </md-button>
+            <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+                ng-click="vm.Print('PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+                <md-icon md-font-icon="icon-printer"></md-icon>
+            </md-button>
+
+        </div>
+        <div id="tableDivId">
+            <table ng-if="vm.ResList.length > 0" style="width: 100%;" id="PrintDiv" class="simple" ms-responsive-table>
+                <style>
+                   
+
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    }
+                </style>
+                <thead>
+
+                    <tr>
+
+                        <th style="text-align: center;" colspan="{{vm.SelectedFinIDList.length + 1}}">
+ <!-- {{vm.ID}} -->
+                            <h5 style="margin: 0px;padding-top: 30px;">UNIVERSITY OF SCIENCE & TECHNOLOGY BANNU</h5>
+                            <h5 style="margin: 0px">
+                                <span ng-if="vm.ID == 51">
+                                    STATEMENT OF FINANCIAL POSITION
+                                </span>
+
+                                <span ng-if="vm.ID == 212">
+                                    STATEMENT OF INCOME AND EXPENDITURE AND OTHER COMPREHENSIVE INCOME								
+                                </span>
+                            </h5>
+                            <h5 style="margin: 0px">AS AT {{vm.TodayDate |date}}</h5 </th>
+                    </tr>
+
+                    <tr>
+                        <th class="yawar_heading yawar_tdBorder">
+
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder" ng-repeat="year in vm.FyListForHead">
+                            {{year | date:'yyyy'}}
+                        </th>
+
+                    </tr>
+
+
+
+                </thead>
+                <tbody ng-repeat="balancesheet in vm.ResList track by $index">
+                    <tr ng-style="{'background-color': balancesheet.BgClr}">
+                        <td 
+                            class="yawar_tdBorder">
+
+                            <span>
+                                <b>
+                                    {{balancesheet.Title}}
+                                </b>
+                            </span>
+
+
+                        </td>
+                        <!-- ng-if="$index == 0 || balancesheet.Level1COAID == vm.ResList[$index - 1].Level1COAID" -->
+                        <td style="text-align: right;"
+                            class="yawar_tdBorder" ng-repeat="amount in balancesheet.FyList track by $index">
+                            <span ng-if="amount >= 0"> {{amount | number:2}} </span>
+                            <span ng-if="amount < 0"> ({{amount * -1 | number:2}}) </span>
+                        </td>
+
+
+
+                    </tr>
+
+
+                </tbody>
+                <tbody >
+                    <tr style="background-color: lightgreen">
+                        <td 
+                            class="yawar_tdBorder">
+
+                            <span>
+                                <b>
+                                   Total
+                                </b>
+                            </span>
+
+
+                        </td>
+                        <!-- ng-if="$index == 0 || balancesheet.Level1COAID == vm.ResList[$index - 1].Level1COAID" -->
+                        <td style="text-align: right;"
+                            class="yawar_tdBorder" ng-repeat="amount in vm.TotalFyList track by $index">
+                            <span ng-if="amount >= 0"> {{amount | number:2}} </span>
+                            <span ng-if="amount < 0"> ({{amount * -1 | number:2}}) </span>
+                        </td>
+
+
+
+                    </tr>
+
+
+                </tbody>
+            </table>
+        </div>
+        <md-progress-linear ng-if="vm.IsLoading " diameter="20" class="accent"></md-progress-linear>
+        <!-- <center>
+            <md-button class="accent primary raised" ng-if=" vm.IsLoadMore == true"
+                ng-click="vm.GetTrialBalanceReport(false,vm.StartDate,vm.EndDate)">
+                Load more
+            </md-button>
+        </center> -->
+
+        <p style="text-align: center;" ng-if="vm.FixedAssetsScheduleList.length == 0">
+            data not found
+        </p>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

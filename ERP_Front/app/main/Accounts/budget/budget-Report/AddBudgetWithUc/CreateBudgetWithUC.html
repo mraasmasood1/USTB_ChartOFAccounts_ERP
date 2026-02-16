@@ -1,0 +1,226 @@
+<div id="LedgerBalance" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Create Budget</div>
+        </div>
+    </div>
+
+    <div class="content margin-10" flex>
+
+    </div>
+
+
+    <!-- <md-input-container style="width: 30%;">
+        <label>Budget Type</label>
+        <md-select ng-model="vm.BudgetTypeID">
+            <md-option ng-value="null">
+                All
+            </md-option>
+            <md-option ng-value="BudgetType.BudgetTypeID" ng-repeat="BudgetType in vm.BudgetTypeLsit">
+                {{BudgetType.BudgetTypeTitle}}
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+    <!-- <md-button class="md-raised md-accent" ng-click="vm.GET_BudgetEstimation_List()">
+        Add Budget
+    </md-button> -->
+
+    <md-input-container style="width: 30%;">
+        <label> Financial year</label>
+        <md-select ng-model="vm.FinancialYearID">
+            <md-option ng-value="year" ng-repeat="year in vm.FinancialYear">
+                {{year.FinancialYear}}
+            </md-option>
+        </md-select>
+
+    </md-input-container>
+    <!-- <md-input-container >
+        <label>Chart Of Account Level</label>
+        <md-select ng-model="vm.ChartOfAccountsLevelInteger" ng-change="vm.ChartOfAccountList;vm.LevelChanged()">
+            <md-option ng-value="null">
+                All
+            </md-option>
+            <md-option ng-value="ChartOfAccountLevel.ChartOfAccountsLevelInteger" 
+            ng-repeat="ChartOfAccountLevel in vm.ChartOfAccountLevelList">
+                {{ChartOfAccountLevel.ChartOfAccountsLevelTitle}}
+            </md-option>
+        </md-select>
+    </md-input-container> -->
+
+    <!-- <md-input-container style="width: 30%;">
+        <label>Chart Of Account</label>
+        <md-select ng-model="vm.SelectedChartOfAccountsObj" md-on-close="vm.ChartOfAccountsearch = ''"
+            md-container-class="selectdemoSelectHeader">
+            <md-select-header class="demo-select-header">
+                <input ng-model="vm.ChartOfAccountsearch" aria-label="Chart Of Account " type="search"
+                    placeholder="Ex. Cash in Hand" class="demo-header-searchbox md-text">
+            </md-select-header>
+            <md-optgroup label="ChartOfAccount">
+                <md-option ng-value="null">
+                    All
+                </md-option>
+                <md-option ng-value="ChartOfAccount"
+                    ng-repeat="ChartOfAccount in vm.ChartOfAccountList | filter:vm.ChartOfAccountsearch">
+                    {{ChartOfAccount.ChartOfAccountsTitle}}
+                </md-option>
+            </md-optgroup>
+        </md-select>
+    </md-input-container> -->
+
+    <md-button ng-disabled="vm.FinancialYearID == null" class="md-raised md-accent"
+        ng-click="vm.GET_TRANSACTIONS_DETAILS_FOR_BUDGET_REPORT()">
+        Submit
+    </md-button>
+
+    <div class="simple-table-container md-whiteframe-4dp">
+        <div class="table-title">
+            Create Budget
+        </div>
+
+        <form name="budgetForm">
+            <table class="simple" ms-responsive-table>
+                <thead>
+                    <center>
+                        <tr>
+
+                            <th class="name">Sr #</th>
+                            <th class="name">Object/ Utilization Code
+                            </th>
+                            <th class="name">
+                                Acutal
+                                {{vm.FinancialYearID.FinancialYearStartDate |date:'yyyy'}} -
+                                {{vm.FinancialYearID.FinancialYearEndDate |date:'yyyy'}}
+                            </th>
+                            <th class="name">
+                                Budget Estimates
+                                {{vm.FinancialYearID.FinancialYearStartDate |date:'yyyy'}} -
+                                {{vm.FinancialYearID.FinancialYearEndDate |date:'yyyy'}}
+
+                            </th>
+                            <th class="name">
+                                Actual Exp/Receipts
+                                of 9 Months
+                            </th>
+
+                            <th class="name">
+                                Expected Exp/Receipts of 3 Months
+                            </th>
+
+
+                            <th class="name">
+                                Total Received
+                            </th>
+
+                            <th class="name">
+                                Budget Estimates
+                                2021-22
+                            </th>
+
+                        </tr>
+                    </center>
+                </thead>
+
+
+                <tbody>
+                    <center>
+                        <tr ng-repeat="obj in vm.NewBudgetList">
+
+                            <td class="name">
+                                {{$index + 1}}
+                            </td>
+                            <td class="name">
+                                {{obj.UtilizationCode}}
+                            </td>
+                            <td class="name">
+                                <!-- Acutal -->
+                                {{obj.AccumulatedUCBalance}}
+                            </td>
+                            <td class="name">
+                                <input required type="number" ng-model="obj.BudgetEstimates" />
+
+                            </td>
+                            <td class="name">
+                                {{obj.ActualExpOrReceipts}}
+                            </td>
+
+                            <td class="name">
+                                <input required type="number" ng-model="obj.ExpectedExpOrReceipts"
+                                    ng-change="vm.CalculateTotalReceived($index,obj.ActualExpOrReceipts,obj.ExpectedExpOrReceipts)" />
+                            </td>
+
+
+                            <td class="name">
+                                {{obj.TotalReceived}}
+                            </td>
+
+                            <td  class="name">
+                                <table>
+                                    <tr>
+                                        <th>
+                                            Budget Description
+                                        </th>
+                                        <th>
+                                            Budget Amount
+                                        </th>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 0px;">
+                                            <input required type="number" ng-model="obj.BudgetDescription" />
+
+                                        </td>
+                                        <td style="padding: 0px;">
+                                            <input required type="number" ng-model="obj.BudgetAmount" />
+                                        </td>
+                                    </tr>
+                                </table>
+                            </td>
+
+                        </tr>
+                        <!-- <tr>
+                            <td class="name"> </td>
+                            <td class="name"> </td>
+                            <td class="name"> </td>
+                            <td class="name"> </td>
+                            <td class="name"> </td>
+                            <td class="name"> <b>Total</b></td>
+                            <td class="name">{{vm.TotalBudget | number:2}}</td>
+                            <td class="name">{{vm.TotalActual_Balance | number:2}}</td>
+                            <td class="name">{{vm.TotalBudget - vm.TotalActual_Balance | number:2}}</td>
+                            <td class="name"></td>
+                        </tr> -->
+                    </center>
+                </tbody>
+            </table>
+            <div layout="row" layout-align="end center">
+                <md-button type="submit" ng-click="vm.AddUcBudget()"
+                    class="md-raised md-accent p-5" aria-label="Submit"
+                    ng-disabled="budgetForm.$invalid || vm.submitBtnActive == true">
+
+                    <span ng-if="!vm.submitBtnActive">Submit</span>
+                    <md-progress-circular ng-if="vm.submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                    </md-progress-circular>
+
+                </md-button>
+            </div>
+        </form>
+
+        <center>
+            <md-progress-linear ng-if="vm.IsLoading" diameter="20" class="accent"></md-progress-linear>
+            <p style="text-align: center;" ng-if="vm.BudgetEstimation.length == 0">
+                data not found
+            </p>
+
+        </center>
+    </div>
+</div>
+
+
+
+
+
+</div>

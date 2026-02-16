@@ -1,0 +1,104 @@
+<div id="home-page" class="page-layout simple tabbed">
+
+    <!-- HEADER -->
+    <div class="header md-accent-bg" layout="row" layout-align="start center" layout-gt-sm="row"
+        layout-align-gt-sm="space-between end">
+        <div class="user-info" layout="row" layout-align="start center" layout-gt-sm="row"
+            layout-align-gt-sm="start center">
+
+            <div class="name" style="font-size:15px">Business Entities</div>
+        </div>
+    </div>
+    <!-- / HEADER -->
+
+    <!-- CONTENT -->
+    <div class="content margin-10" flex>
+
+        <!-- <div layout="row" layout-wrap>
+
+            </div> -->
+
+        <div ng-if="vm.BatchList.length == 0" layout-align="center center" layout="row">
+            <label style="color:#969696;font-size:20px">no Session added</label>
+        </div>
+
+      
+
+        <div class="simple-table-container md-whiteframe-4dp">
+            <div class="table-title">
+                Business Entities
+            </div>
+
+
+
+            <table class="simple" ms-responsive-table>
+                <thead>
+                    <center>
+                        <tr>
+                            <th class="text-center">Business</th>
+                            <th class="text-center">Companies</th>
+                            <th class="text-center">Province</th>
+                            <th class="text-center">City</th>
+                            <th class="text-center">Location</th>
+
+                            <th class="text-center">Segment</th>
+                            <th class="text-center">Phone No</th>
+
+
+
+
+                        </tr>
+                    </center>
+                </thead>
+                <!--
+                        <tfoot>
+                            <tr>
+                                <td></td>
+                            </tr>
+                        </tfoot>-->
+
+                <tbody>
+                    <center>
+                        <tr ng-repeat="batch in vm.BatchList">
+                            <td class="name">{{batch.CAMPAIGN_NAME}}</td>
+                            <td class="name">{{batch.CAMPAIGN_NAME}}</td>
+                            <td class="name">{{batch.CAMPAIGN_NAME}}</td>
+
+                            <td class="start-date text-right">{{batch.CAMPAIGN_START_DATE|date}}</td>
+                            <td class="start-date text-right">{{batch.CAMPAIGN_END_DATE|date}}</td>
+                            <td class="name">{{batch.CAMPAIGN_NAME}}</td>
+                            <td class="name">{{batch.CAMPAIGN_NAME}}</td>
+
+                            <!-- <td class="start-date text-right">
+                                <div layout-algin="end center">
+                                    <md-menu>
+                                        <md-button class="md-icon-button" ng-click="$mdMenu.open($event)">
+                                            <md-icon md-font-icon="icon-dots-vertical"></md-icon>
+                                        </md-button>
+                                        <md-menu-content width="2">
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.DeleteCampaignByCampaignID($event,batch)">
+                                                    Delete
+                                                </md-button>
+                                            </md-menu-item>
+                                            <md-menu-item>
+                                                <md-button ng-click="vm.openAddBatchDialog($event,true,batch)">
+                                                    Add in Campuses
+                                                </md-button>
+                                            </md-menu-item>
+                                        </md-menu-content>
+                                    </md-menu>
+                                </div>
+                            </td> -->
+                        </tr>
+                    </center>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+
+</div>

@@ -1,0 +1,222 @@
+<style>
+    .attachment-list .attachment {
+        background-color: rgba(0, 0, 0, 0.08);
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        padding-left: 16px;
+        margin-top: 8px;
+        border-radius: 2px;
+    }
+
+    md-input-container:not(.md-input-has-value) input:not(:focus),
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-ampm-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-day-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-hour-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-millisecond-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-minute-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-month-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-second-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-week-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-year-field,
+    md-input-container:not(.md-input-has-value) input:not(:focus)::-webkit-datetime-edit-text {
+        color: black !important;
+    }
+</style>
+<md-dialog style="width: 25%;" class="contact-dialog" aria-label="Add New Faculty Member">
+    <div id="forms" class="page-layout simple fullwidth doc-page" layout="column">
+        <md-toolbar class="md-accent md-hue-2">
+            <div class="md-toolbar-tools" layout="row" layout-align="space-between center">
+                <span class="title" ng-if="!vm.IsEdit">Add Account</span>
+                <span class="title" ng-if="vm.IsEdit">Edit Account</span>
+                <md-button layout-align="end center" class="md-icon-button" ng-click="vm.closeDialog(false)">
+                    <md-icon md-font-icon="icon-close" aria-label="Close dialog"></md-icon>
+                </md-button>
+            </div>
+
+        </md-toolbar>
+
+        <md-content scrollable>
+            <div class="form-wrapper md-whiteframe-1dp flex">
+
+                <form name="basicForm" class="form" novalidate>
+
+                    <div layout="column" layout="row">
+
+
+                        <md-input-container ng-show="vm.IsEdit == false">
+                            <label>Level - 4</label>
+                            <md-select ng-required="vm.chartOfAccount.ChartOfAccountsIsDepreciated == true"
+                                ng-change="vm.LevelFourChange()"
+                                ng-model-options="{trackBy: '$value.ChartOfAccountsID'}"
+                                ng-model="vm.SelectedFourChartOfAccountFirst" md-on-close="vm.ChartOfAccountsearch = ''"
+                                md-container-class="selectdemoSelectHeader">
+                                <md-select-header class="demo-select-header">
+                                    <input ng-model="vm.ChartOfAccountsearch" aria-label="Chart Of Account "
+                                        type="search" placeholder="Ex. Cash in Hand"
+                                        class="demo-header-searchbox md-text">
+
+                                </md-select-header>
+                                <md-optgroup label="ChartOfAccount">
+                                    <md-option ng-value="ChartOfAccount"
+                                        ng-repeat="ChartOfAccount in vm.FourChartOfAccountList | filter:vm.ChartOfAccountsearch">
+                                        {{ChartOfAccount.Level3_4Title}}
+                                    </md-option>
+                                </md-optgroup>
+                            </md-select>
+                        </md-input-container>
+
+
+                        <!-- ng-change="vm.SetChartOfAccountsParentIDList(null)" -->
+                        <md-checkbox ng-model="vm.IaTaxaApplicable"
+                            ng-if="vm.CONSTANTD_IDS.ACCRUALS == vm.SelectedFourChartOfAccountFirst.ChartOfAccountsID">
+                            Is tax applicable?
+                        </md-checkbox>
+
+                        <!-- ng-change="vm.SetChartOfAccountsParentIDList(vm.CONSTANTD_IDS.INCOME_TAX_PAYABLE_SUPPLIERS)" -->
+                        <md-checkbox ng-model="vm.INCOME_TAX_PAYABLE_SUPPLIERS" ng-if="vm.IaTaxaApplicable == true">
+                            Income Tax Payable (Suppliers)
+                        </md-checkbox>
+                        <!-- ng-change="vm.SetChartOfAccountsParentIDList(vm.CONSTANTD_IDS.EARNEST_MONDAY_CDR)" -->
+                        <md-checkbox ng-model="vm.EARNEST_MONDAY_CDR" ng-if="vm.IaTaxaApplicable == true">
+                            Earnest Money/CDR
+                        </md-checkbox>
+                        <!-- ng-change="vm.SetChartOfAccountsParentIDList(vm.CONSTANTD_IDS.SALES_TAX_PAYABLE)" -->
+                        <md-checkbox ng-model="vm.SALES_TAX_PAYABLE" ng-if="vm.IaTaxaApplicable == true">
+                            Sales Tax Payable
+                        </md-checkbox>
+                        <!-- ng-change="vm.SetChartOfAccountsParentIDList(vm.CONSTANTD_IDS.SECURITY_CONTRACTORS)" -->
+                        <md-checkbox ng-model="vm.SECURITY_CONTRACTORS" ng-if="vm.IaTaxaApplicable == true">
+                            Security Contractors
+                        </md-checkbox>
+
+                        <md-checkbox ng-model="vm.STAMP_DUTY" ng-if="vm.IaTaxaApplicable == true">
+                            Stamp Duty
+                        </md-checkbox>
+
+                        <md-checkbox ng-model="vm.DPR_CHARGES" ng-if="vm.IaTaxaApplicable == true">
+                            DPR Charges
+                        </md-checkbox>
+
+
+
+                        <md-input-container class="zero-height" style="width:100%">
+                            <label>Account Title</label>
+                            <input id="accountTitle" ng-model="vm.chartOfAccount.ChartOfAccountsTitle" type="text"
+                                required />
+                        </md-input-container>
+
+
+
+                        <p style="color:red"
+                            >
+                            Note: The amount must be as per Audited Financials Statements till last financial year.
+                        </p>
+
+                        <md-input-container
+                            
+                            class="zero-height" style="width:100%">
+                            <label>Opening Balance</label>
+                            <input ng-change="vm.SetOpeningBalanceDebitOrCredit()"
+                                ng-model="vm.chartOfAccount.OpeningBalance" type="number" required />
+                        </md-input-container>
+
+                        <md-input-container
+                            >
+                            <label>Is Opening Balance Debit/Credit?</label>
+                            <md-select required ng-change="vm.SetOpeningBalanceDebitOrCredit()" ng-model="vm.IsdebitOrCredit">
+                                <md-option ng-value="'debit'">
+                                    Debit
+                                </md-option>
+                                <md-option ng-value="'credit'">
+                                    Credit
+                                </md-option>
+                            </md-select>
+                        </md-input-container>
+
+                        <!-- vm.SelectedFourChartOfAccountFirst.ChartOfAccountsID = {{vm.SelectedFourChartOfAccountFirst.ChartOfAccountsID}}
+                        vm.CONSTANTD_IDS.OPERATING_FIXED_ASSETS = {{vm.CONSTANTD_IDS.OPERATING_FIXED_ASSETS}} -->
+                        <md-checkbox
+                            ng-change="vm.GetChartOfAccountByParentLevelID(vm.CONSTANTD_IDS.ACCUMULATED_DEP_OF_FIXED_ASSETS,null,null)"
+                            ng-if="vm.CONSTANTD_IDS.OPERATING_FIXED_ASSETS == vm.SelectedFourChartOfAccountFirst.ChartOfAccountsParentID"
+                            ng-model="vm.IsLinkToAccumulatedDepreciation">
+                            Link to Accumulated depreciation?
+                        </md-checkbox>
+
+                        <md-input-container ng-if="vm.IsLinkToAccumulatedDepreciation == true && vm.IsEdit == false"
+                            class="zero-height" style="width:100%">
+                            <label>Depreciation %</label>
+                            <input ng-disabled="vm.chartOfAccount.ChartOfAccountsDepreciationPercentage != null"
+                                ng-model="vm.chartOfAccount.ChartOfAccountsDepreciationPercentage" type="number"
+                                max="100" min="1" required />
+                        </md-input-container>
+
+
+                        <!-- ng-change="vm.GetChartOfAccountByParentLevelID(vm.SelectedFourChartOfAccountFirst.ChartOfAccountsID,vm.ChartOfAccountLevels.LEVEL_FOUR)" -->
+                        <md-input-container ng-show="vm.IsLinkToAccumulatedDepreciation == true">
+                            <label>Select related Accumulated Depreciation Level 4 Account to link</label>
+                            <md-select ng-required="vm.chartOfAccount.ChartOfAccountsIsDepreciated == true"
+                            
+                            ng-change="vm.chartOfAccount.ChartOfAccountsID = vm.SelectedAccumulatedAccountForLink.ChartOfAccountsID
+                            ;vm.chartOfAccount.ChartOfAccountsDepreciationPercentage = vm.SelectedAccumulatedAccountForLink.ChartOfAccountsDepreciationPercentage"
+                            
+                                ng-model-options="{trackBy: '$value.ChartOfAccountsID'}"
+                                ng-model="vm.SelectedAccumulatedAccountForLink"
+                                md-on-close="vm.ChartOfAccountsearch = ''" md-container-class="selectdemoSelectHeader">
+                                <md-select-header class="demo-select-header">
+                                    <input ng-model="vm.ChartOfAccountsearch" aria-label="Chart Of Account "
+                                        type="search" placeholder="Ex. Cash in Hand"
+                                        class="demo-header-searchbox md-text">
+
+                                </md-select-header>
+                                <md-optgroup label="ChartOfAccount">
+                                    <md-option ng-value="ChartOfAccount"
+                                        ng-repeat="ChartOfAccount in vm.AccumulateDepreciationAccountList | filter:vm.ChartOfAccountsearch">
+                                        {{ChartOfAccount.Level3_4Title}}
+                                    </md-option>
+                                </md-optgroup>
+                            </md-select>
+                        </md-input-container>
+
+
+                        <p
+                            ng-if="vm.CONSTANTD_IDS.OPERATING_FIXED_ASSETS == vm.SelectedFourChartOfAccountFirst.ChartOfAccountsParentID">
+                            Is Depreciation Expense:
+                        </p>
+
+                        <md-checkbox
+                            ng-if="vm.CONSTANTD_IDS.OPERATING_FIXED_ASSETS == vm.SelectedFourChartOfAccountFirst.ChartOfAccountsParentID"
+                            ng-model="vm.IsDirectCostActive">
+                            Direct Cost
+                        </md-checkbox>
+
+                        <md-checkbox
+                            ng-if="vm.CONSTANTD_IDS.OPERATING_FIXED_ASSETS == vm.SelectedFourChartOfAccountFirst.ChartOfAccountsParentID"
+                            ng-model="vm.IsGeneralAdminExpenseActive">
+                            General Admin Expense
+                        </md-checkbox>
+
+
+
+
+                    </div>
+
+                    <div layout="row" layout-align="end center">
+                        <md-button type="submit" ng-click="vm.AddEditOrDeleteChartOfAccounts()"
+                            class="md-raised md-accent p-5" aria-label="Submit"
+                            ng-disabled="basicForm.$invalid || submitBtnActive == true ">
+                            <!-- ng-disabled="basicForm.$invalid || submitBtnActive == true || vm.ProgrammeFeeObj.FileList.length == 0"> -->
+
+                            <span ng-if="!submitBtnActive">Submit</span>
+                            <md-progress-circular ng-if="submitBtnActive" class="md-accent md-hue-3" md-diameter="35px">
+                            </md-progress-circular>
+
+                        </md-button>
+                    </div>
+
+                </form>
+
+            </div>
+        </md-content>
+
+    </div>
+    </div>
+</md-dialog>

@@ -1,0 +1,199 @@
+<div id="ChequBookDetail" class="page-layout simple tabbed">
+
+
+    <div style="text-align: center" ng-if="vm.ChequBookDetailList.length > 0 && vm.IsLoading == false">
+        <!-- <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+            ng-click="vm.ExportToExcel('#PrintDiv')" class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-file-excel"></md-icon>
+        </md-button> -->
+        <md-button class="md-accent md-raised md-primary" style="padding: 0px;height: 30px;width: 30px;"
+            ng-click="vm.Print('PrintDiv2')" class="md-accent md-icon-button" aria-label="More">
+            <md-icon md-font-icon="icon-printer"></md-icon>
+        </md-button>
+
+    </div>
+    <div id="PrintDiv2">
+        <div class="simple-table-container md-whiteframe-4dp">
+            <table style="width: 100%;" class="simple" ms-responsive-table>
+                <style>
+                    .yawar_tdBorder {
+                        border: 1px solid #e7ecf1;
+                        color: black;
+                        text-align: center;
+                    }
+                </style>
+                <thead>
+
+
+                    <tr>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Chart Of Account
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Account Title
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            First Cheque Number
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Last Cheque Number
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Last Used Cheque No.
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Last UnUsed Cheque No.
+                        </th>
+                        <th class="yawar_heading yawar_tdBorder">
+                            Status
+                        </th>
+
+
+
+                    </tr>
+
+
+
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="yawar_tdBorder">
+                            <b>
+                                {{vm.chqBookObj.ChartOfAccountsTitle}}
+                            </b>
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{vm.chqBookObj.Description}}
+                        </td>
+
+                        <td class="yawar_tdBorder">
+                            {{vm.chqBookObj.FirstChequeNumber }}
+
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{vm.chqBookObj.LastChequeNumber }}
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{vm.chqBookObj.LastUsedChequeNumber }}
+                        </td>
+                        <td class="yawar_tdBorder">
+                            {{vm.chqBookObj.LatestUnusedChequeNumber }}
+                        </td>
+                        <td class="yawar_tdBorder">
+                            <span ng-if="vm.chqBookObj.IsActive == true">Active </span>
+                            <span ng-if="vm.chqBookObj.IsActive != true">InActive </span>
+                        </td>
+
+                    </tr>
+
+                </tbody>
+            </table>
+        </div>
+        <div class="simple-table-container md-whiteframe-4dp" style="margin-top: 20px;">
+
+
+            <div>
+                <table ng-if="vm.ChequBookDetailList.length > 0" style="width: 100%;" id="PrintDiv" class="simple"
+                    ms-responsive-table>
+                    <style>
+                        .yawar_tdBorder {
+                            border: 1px solid #e7ecf1;
+                            color: black;
+                            text-align: center;
+                        }
+                    </style>
+                    <thead>
+                        <tr>
+                            <th style="text-align: center;" colspan="5">
+                                <div style="text-align: center;">
+                                    <h5 style="margin: 0px;padding-top: 30px;">
+                                        UNIVERSITY OF SCIENCE & TECHNOLOGY BANNU
+                                        <br>
+                                        Cheque Book Detail
+                                        <br>
+                                        AS AT {{vm.TodayDate |date}}
+                                    </h5>
+                                </div>
+                            </th>
+                        </tr>
+
+                        <tr>
+                            <th class="yawar_heading yawar_tdBorder">
+                                Title
+                            </th>
+                            <th class="yawar_heading yawar_tdBorder">
+                                Cheque No.
+                            </th>
+                            <th class="yawar_heading yawar_tdBorder">
+                                Date
+                            </th>
+                            <th class="yawar_heading yawar_tdBorder">
+                                Amount
+                            </th>
+                            <th class="yawar_heading yawar_tdBorder">
+                                Amount In Words
+                            </th>
+                            <th class="yawar_heading yawar_tdBorder">
+                                Status
+                            </th>
+
+
+
+                        </tr>
+
+
+
+                    </thead>
+                    <tbody ng-repeat="chqBookDetailObj in vm.ChequBookDetailList track by $index">
+                        <tr>
+                            <td class="yawar_tdBorder">
+                                <b>
+                                    {{chqBookDetailObj.Title}}
+                                </b>
+                            </td>
+                            <td class="yawar_tdBorder">
+                                {{chqBookDetailObj.ChequeNumber}}
+                            </td>
+
+                            <td class="yawar_tdBorder">
+                                {{chqBookDetailObj.Date | date }}
+
+                            </td>
+                            <td class="yawar_tdBorder">
+                                {{chqBookDetailObj.Amount | number : 2 }}
+                            </td>
+                            <td class="yawar_tdBorder">
+                                {{chqBookDetailObj.AmountInWords }}
+                            </td>
+                            <td class="yawar_tdBorder">
+                                <span ng-if="chqBookDetailObj.IsUsed == true"> Used</span>
+                                <span ng-if="chqBookDetailObj.IsUsed != true"> UnUsed</span>
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+            <md-progress-linear ng-if="vm.IsLoading " diameter="20" class="accent"></md-progress-linear>
+            <!-- <center>
+            <md-button class="accent primary raised" ng-if=" vm.IsLoadMore == true"
+                ng-click="vm.GetTrialBalanceReport(false,vm.StartDate,vm.EndDate)">
+                Load more
+            </md-button>
+        </center> -->
+
+            <p style="text-align: center;" ng-if="vm.ChequBookDetailList.length == 0">
+                data not found
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+</div>

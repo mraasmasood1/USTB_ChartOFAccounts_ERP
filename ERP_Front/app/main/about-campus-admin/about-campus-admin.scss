@@ -1,0 +1,136 @@
+#CampusAdminaboutView {
+    .header {
+        height: 100px;
+        min-height: 100px;
+        max-height: 100px;
+        //background: url('/assets/images/backgrounds/march.jpg') no-repeat 0 45%;
+        background-size: 100% auto;
+        .profile-image {
+            margin-right: 24px;
+        }
+        .name {
+            font-size: 34px;
+            color: #FFFFFF;
+        }
+        .actions {
+            .md-button {
+                text-transform: none;
+                padding: 0 16px;
+                height: 32px;
+                line-height: 32px;
+                margin: 0 0 0 8px;
+            }
+        }
+    }
+    .content {
+        md-content {
+            background-color: transparent;
+        }
+        >md-tabs {
+            >md-tabs-wrapper {
+                background: #FFFFFF;
+                box-shadow: $whiteframe-shadow-1dp;
+                padding: 0 24px;
+                md-tabs-canvas {
+                    height: 56px;
+                    md-pagination-wrapper {
+                        height: 56px;
+                    }
+                    .md-tab {
+                        padding: 16px 24px;
+                        text-transform: none;
+                    }
+                }
+            }
+            &:not(.md-dynamic-height) {
+                md-tabs-content-wrapper {
+                    top: 56px;
+                }
+            }
+            >md-tabs-content-wrapper {
+                >md-tab-content {
+                    padding: 0px;
+                    .md-tab-without-padding {
+                        padding: 0px;
+                    }
+                    .md-tab-with-padding {
+                        padding: 24px;
+                    }
+                }
+            }
+        }
+    }
+    // Profile boxes
+    .profile-box {
+        margin-bottom: 16px;
+        header {
+            padding: 16px;
+            .title {
+                font-size: 17px;
+            }
+            .more {
+                cursor: pointer;
+            }
+        }
+        .content {
+            padding: 16px;
+            background-color: #FFF;
+        }
+        footer {
+            padding: 8px;
+            border-top: 1px solid rgba(0, 0, 0, 0.08);
+            background-color: rgba(0, 0, 0, 0.06);
+        }
+        &.info-box {
+            .info-line {
+                margin-bottom: 24px;
+                .title {
+                    font-size: 15px;
+                    font-weight: 500;
+                    padding-bottom: 4px;
+                }
+                .info {}
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}
+
+.profile {
+    position: relative;
+    width: auto;
+}
+
+.middle {
+    transition: .5s ease;
+    opacity: 0;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%)
+}
+
+.profile:hover .avatar {
+    opacity: 0.3;
+}
+
+.profile:hover .middle {
+    opacity: 1;
+}
+
+// RESPONSIVE
+@media screen and (max-width: $layout-breakpoint-sm) {
+    #aboutView {
+        .header {
+            .profile-image {
+                margin: 0 0 16px 0;
+            }
+            .name {
+                margin-bottom: 32px;
+            }
+        }
+    }
+}
